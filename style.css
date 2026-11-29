@@ -1,0 +1,13 @@
+/* Kereta Rindu · semua gaya dipecah per bagian di folder css/ */
+@import url("css/01-tokens-base.css");
+@import url("css/02-layout.css");
+@import url("css/03-buttons.css");
+@import url("css/04-ticket.css");
+@import url("css/05-ask.css");
+@import url("css/06-plan.css");
+@import url("css/07-packing.css");
+@import url("css/08-coupons.css");
+@import url("css/09-pick.css");
+@import url("css/10-end.css");
+@import url("css/11-toast-fx.css");
+@import url("css/12-motion.css");

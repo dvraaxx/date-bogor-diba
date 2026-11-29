@@ -1,0 +1,37 @@
+/* VOICE occasion: manis, iseng, hangat, kayak surat cinta yang bisa dipencet
+   IDEA tiket kereta "Kereta Rindu" Tegal ke Bogor yang dicap pas Diba bilang mau
+   PICTURE kartu tiket, kereta kecil, rel, koper, kupon gosok
+   COLOUR susu stroberi #F9DCE2, beri tua #3E1424, merah cap #C42F41, hijau Bogor #2F6B4C, kertas #FFF8F3
+   TYPE Fredoka untuk judul, Nunito untuk teks, Space Mono hanya untuk kode di tiket
+   LAYOUT satu kolom 480px di tengah; tiap langkah satu layar; tombol besar buat jempol */
+
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url("../assets/fonts/fredoka-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url("../assets/fonts/fredoka-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url("../assets/fonts/nunito-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url("../assets/fonts/nunito-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url("../assets/fonts/nunito-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Mono";font-weight:400;font-display:swap;src:url("../assets/fonts/space-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Mono";font-weight:700;font-display:swap;src:url("../assets/fonts/space-mono-latin-700-normal.woff2") format("woff2")}
+
+:root{
+  color-scheme:light;
+  --bg:#F9DCE2; --ink:#3E1424; --soft:#7A4558; --paper:#FFF8F3;
+  --red:#C42F41; --red-deep:#8E1F2E; --green:#2F6B4C; --mint:#F4FBF6;
+  --line:#E9B9C3; --shadow:#E7B3BE; --blush:#F49AAA;
+  --display:Fredoka,ui-rounded,system-ui,sans-serif;
+  --body:Nunito,system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+  --radius:22px;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{
+  margin:0;color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120'%3E%3Cg fill='none' stroke='%233E1424' stroke-opacity='.09' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14 12v10M60 40v10M30 78v10M78 96v10'/%3E%3Cpath d='M44 18c-3 5-5 8-5 11a5 5 0 0 0 10 0c0-3-2-6-5-11z'/%3E%3C/g%3E%3C/svg%3E");
+}
+h1{font:600 clamp(30px,8vw,40px)/1.08 var(--display);letter-spacing:-.01em;margin:4px 0 0;text-wrap:balance}
+h1:focus{outline:none}
+h2{font-family:var(--display);font-weight:600}
+.sub{margin:0;color:var(--soft);font-size:17px}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--paper);border-radius:var(--radius);box-shadow:0 8px 0 var(--shadow)}

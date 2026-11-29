@@ -1,0 +1,5 @@
+.ask{position:relative;height:240px;background:var(--paper);border-radius:var(--radius);box-shadow:0 8px 0 var(--shadow);overflow:hidden}
+.ask .btn{position:absolute}
+#yes{left:50%;top:50%;transform:translate(-110%,-50%) scale(var(--grow,1));transition:transform .25s}
+#no{left:50%;top:50%;transform:translate(15%,-50%);transition:left .25s,top .25s}
+.nope{min-height:26px;margin:0;text-align:center;font:600 17px var(--display);color:var(--red)}

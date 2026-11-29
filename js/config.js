@@ -1,0 +1,76 @@
+/* =========================================================
+   UBAH ISI WEBSITE DI SINI AJA
+   ========================================================= */
+
+export const CONFIG = {
+  // nomor WA abang, format 62xxxx. Kosongkan kalau mau Diba pilih kontak sendiri
+  waNumber: '6281366931586',
+
+  // waktu ketemu, buat hitung mundur
+  meetAt: '2026-12-20T14:00:00+07:00',
+
+  // kalimat tiap kali tombol "Nggak" kabur
+  nope: [
+    'eh kok nggak?',
+    'yakin? 🥺',
+    'coba pikir lagi deh',
+    'tiketnya udah dibeli lho',
+    'tombolnya kabur tuh',
+    'masa tega sama abang',
+    'udah, pencet yang merah aja',
+  ],
+
+  // jadwal: [jam, kegiatan, ikon]. Ikon ada di assets/icons.svg
+  days: [
+    { day: 'Minggu', date: '20 Des', short: 'Min', title: 'Datang, istirahat, sorenya ke Sentul', items: [
+      ['14.00', 'Abang jemput kamu, terus makan siang', 'mobil'],
+      ['15.00', 'Check-in, kamu rebahan dulu', 'kasur'],
+      ['17.30', 'IKEA Sentul City, makan malam di sana', 'tas'],
+      ['19.30', 'Jalan-jalan di AEON Mall', 'toko'],
+      ['20.15', 'Pulang, jam 9 udah di penginapan', 'bulan'],
+    ]},
+    { day: 'Senin', date: '21 Des', short: 'Sen', title: 'Safari, Kebun Raya, lukis mug, kulineran', items: [
+      ['07.00', 'Berangkat ke Taman Safari', 'mobil'],
+      ['08.30', 'Safari Journey dan ketemu panda', 'tapak'],
+      ['14.15', 'Jalan sore di Kebun Raya', 'daun'],
+      ['16.15', 'Lukis mug berdua di Visi Art', 'mug'],
+      ['18.00', 'Kulineran di Surya Kencana', 'mangkok'],
+      ['20.30', 'Pulang ke penginapan', 'bulan'],
+    ]},
+    { day: 'Selasa', date: '22 Des', short: 'Sel', title: 'Pulang bareng ke Tegal', items: [
+      ['06.30', 'Sarapan dan check-out', 'kopi'],
+      ['08.30', 'Naik KRL ke Jatinegara', 'kereta'],
+      ['11.08', 'Kereta Tegal Bahari, kita duduk di sisi kiri', 'kereta'],
+      ['15.14', 'Sampai Tegal, abang anter', 'hati'],
+    ]},
+  ],
+
+  // game koper: need true = harus dibawa, false = jebakan
+  packing: [
+    { id: 'payung',  label: 'Payung',        icon: 'payung',  need: true,  note: 'Wajib, Bogor kan kota hujan' },
+    { id: 'laptop',  label: 'Laptop & tugas', icon: 'laptop', need: false, note: 'Eh, ini liburan. Tugasnya tinggal dulu' },
+    { id: 'jaket',   label: 'Jaket',         icon: 'jaket',   need: true,  note: 'Taman Safari dingin, biar kamu nggak menggigil' },
+    { id: 'charger', label: 'Powerbank',     icon: 'charger', need: true,  note: 'Biar bisa foto-foto seharian' },
+    { id: 'gengsi',  label: 'Gengsi',        icon: 'gengsi',  need: false, note: 'Gengsinya tinggal di Tegal, di Bogor manja aja' },
+    { id: 'kaos',    label: 'Outfit couple', icon: 'kaos',    need: true,  note: 'Warnanya nanti kamu yang pilih' },
+    { id: 'sendal',  label: 'Sendal nyaman', icon: 'sendal',  need: true,  note: 'Kebun Raya luas, kakinya harus bahagia' },
+    { id: 'ngambek', label: 'Ngambek',       icon: 'ngambek', need: false, note: 'Yang ini nggak muat di koper, hehe' },
+    { id: 'camilan', label: 'Camilan',       icon: 'camilan', need: true,  note: 'Buat di kereta, jangan lupa bagi abang' },
+  ],
+
+  // kupon gosok
+  coupons: [
+    { title: 'Bebas jajan',      body: 'Pilih jajan apa aja di Surya Kencana, abang yang bayar.' },
+    { title: 'Porter pribadi',   body: 'Koper kamu abang yang bawain, dari jemput sampai Tegal.' },
+    { title: 'Fotografer sabar', body: 'Foto sampai kamu puas, abang nggak boleh ngeluh.' },
+  ],
+
+  // pertanyaan pilihan
+  questions: [
+    { id: 'ikea',   q: 'Di IKEA mau makan apa?',         opts: ['Swedish meatballs', 'Hotdog', 'Es krim cone', 'Semuanya dong'] },
+    { id: 'mug',    q: 'Mug kita mau dilukis apa?',      opts: ['Kucing', 'Bunga-bunga', 'Muka kita berdua', 'Nama kita'] },
+    { id: 'jajan',  q: 'Jajan wajib di Surya Kencana?',  opts: ['Asinan', 'Martabak', 'Dua-duanya'] },
+    { id: 'outfit', q: 'Outfit couple warna apa?',       opts: ['Putih', 'Hitam', 'Krem', 'Pink'] },
+    { id: 'foto',   q: 'Gaya foto andalan nanti?',       opts: ['Candid aja', 'Peace', 'Muka jelek bareng', 'Terserah abang'] },
+  ],
+};

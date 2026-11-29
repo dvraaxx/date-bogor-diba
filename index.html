@@ -1,142 +1,52 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Tiket Date Bogor</title>
-<meta property="og:title" content="Ada tiket buat kamu">
-<meta property="og:description" content="Kereta Rindu, Tegal ke Bogor, 20–22 Desember.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion: manis, iseng, hangat, kayak surat cinta yang bisa dipencet
-   IDEA tiket kereta "Kereta Rindu" Tegal ke Bogor yang dicap pas Diba bilang mau
-   PICTURE kartu tiket besar dengan kereta kecil, rel, sobekan, dan barcode
-   COLOUR susu stroberi #F9DCE2, beri tua #3E1424, merah cap #C42F41, hijau Bogor #2F6B4C, kertas #FFF8F3
-   TYPE Fredoka untuk judul, Nunito untuk teks, Space Mono hanya untuk kode di tiket
-   LAYOUT satu kolom 480px di tengah; tiap langkah satu layar; di HP sama, tombol besar */
-:root{color-scheme:light;--bg:#F9DCE2;--ink:#3E1424;--soft:#7A4558;--paper:#FFF8F3;--red:#C42F41;--green:#2F6B4C;--line:#E9B9C3}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120'%3E%3Cg fill='none' stroke='%233E1424' stroke-opacity='.09' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14 12v10M60 40v10M30 78v10M78 96v10'/%3E%3Cpath d='M44 18c-3 5-5 8-5 11a5 5 0 0 0 10 0c0-3-2-6-5-11z'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-.stage{max-width:480px;margin:0 auto;min-height:100%;padding:20px max(16px,env(safe-area-inset-left,0px)) 28px;display:flex;flex-direction:column}
-.dots{display:flex;gap:6px;justify-content:center;margin:4px 0 18px}
-.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
-.dots i.on{background:var(--red);width:22px;border-radius:5px}
-.step{flex:1;display:flex;flex-direction:column;gap:16px}
-.step[hidden]{display:none}
-h1{font:600 clamp(30px,8vw,40px)/1.08 Fredoka,system-ui,sans-serif;letter-spacing:-.01em;margin:6px 0 0;text-wrap:balance}
-h1:focus{outline:none}
-.sub{margin:0;color:var(--soft);font-size:17px}
-.btn{font:600 18px/1 Fredoka,system-ui,sans-serif;border:0;border-radius:999px;padding:16px 26px;min-height:52px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .2s}
-.btn:active{transform:scale(.97)}
-.btn:focus-visible,.chip input:focus-visible+span,textarea:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.primary{background:var(--red);color:#fff;box-shadow:0 6px 0 #8E1F2E}
-.ghost{background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--line)}
-.wide{width:100%}
-.link{background:none;border:0;color:var(--soft);font:600 15px Nunito,sans-serif;text-decoration:underline;cursor:pointer;padding:12px;align-self:center}
-.ticket{position:relative;background:var(--paper);border-radius:22px;box-shadow:0 10px 0 #E7B3BE;overflow:hidden}
-.tk-top{background:var(--green);color:#F4FBF6;padding:16px 20px 0;position:relative;height:118px;overflow:hidden}
-.tk-brand{font:700 22px/1 Fredoka,sans-serif}
-.tk-no{font:400 12px/1.4 "Space Mono",monospace;opacity:.85;margin-top:4px}
-.train{position:absolute;right:-6px;bottom:6px;width:190px;height:70px}
-.rail{position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,#6E9B80 0 10px,transparent 10px 18px);border-top:2px solid #A9CDB6}
-.tk-route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:18px 20px 6px}
-.tk-route b{display:block;font:700 26px/1 Fredoka,sans-serif}
-.tk-route small{color:var(--soft);font-size:13px}
-.tk-route div:last-child{text-align:right}
-.tk-route svg{width:54px;height:20px}
-.tk-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 20px 18px}
-.tk-meta span{display:block;color:var(--soft);font-size:13px}
-.tk-meta b{font:700 15px/1.3 Nunito,sans-serif}
-.perf{position:relative;height:0;border-top:2px dashed var(--line);margin:0 18px}
-.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
-.perf::before{left:-31px}.perf::after{right:-31px}
-.stub{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px 18px}
-.bar{height:38px;flex:1;max-width:190px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
-.stub p{margin:0;font:400 12px/1.4 "Space Mono",monospace;color:var(--soft);text-align:right}
-.stamp{position:absolute;right:18px;bottom:4px;width:92px;height:92px;border:4px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;font:700 14px/1.1 Fredoka,sans-serif;transform:rotate(-14deg) scale(1);opacity:.92;background:color-mix(in srgb,var(--paper) 70%,transparent)}
-.stamp[hidden]{display:none}
-.ticket.stamped .stub p{visibility:hidden}
-.stamp small{display:block;font:400 11px "Space Mono",monospace}
-.stamp.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes pop{from{transform:rotate(-14deg) scale(2.4);opacity:0}}
-.ask{position:relative;height:230px;background:var(--paper);border-radius:22px;box-shadow:0 8px 0 #E7B3BE}
-.ask .btn{position:absolute}
-#yes{left:50%;top:50%;transform:translate(-110%,-50%) scale(var(--grow,1));transition:transform .25s}
-#no{left:50%;top:50%;transform:translate(15%,-50%);transition:left .25s,top .25s}
-.nope{min-height:26px;margin:0;text-align:center;font:600 17px Fredoka,sans-serif;color:var(--red)}
-.days{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
-.days::-webkit-scrollbar{display:none}
-.day{flex:0 0 100%;scroll-snap-align:center;background:var(--paper);border-radius:22px;padding:20px;box-shadow:0 8px 0 #E7B3BE}
-.day h2{font:600 24px/1.1 Fredoka,sans-serif;margin:0}
-.day .when{color:var(--green);font-weight:700;font-size:14px}
-.day h2{margin-bottom:14px}
-.day ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.day li{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:baseline;padding-top:10px;border-top:2px dotted var(--line)}
-.day li:first-child{border-top:0;padding-top:0}
-.day time{font:700 18px Fredoka,sans-serif;color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
-.daynav{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.daynav .btn{min-width:52px;padding:0 18px}
-.daynav span{font-weight:700;color:var(--soft)}
-fieldset{border:0;margin:0;padding:16px;background:var(--paper);border-radius:18px;box-shadow:0 6px 0 #E7B3BE}
-legend{float:left;width:100%;font:600 19px/1.2 Fredoka,sans-serif;margin-bottom:10px}
-.chips{clear:both;display:flex;flex-wrap:wrap;gap:8px}
-.chip input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.chip input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
-label.big{font:600 19px Fredoka,sans-serif}
-textarea{width:100%;min-height:92px;font:16px/1.5 Nunito,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px;resize:vertical}
-.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.count div{background:var(--ink);color:var(--paper);border-radius:16px;padding:12px 4px;text-align:center}
-.count b{display:block;font:600 clamp(26px,8vw,34px)/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}
-.count span{font-size:13px;opacity:.85}
-.sum{background:var(--paper);border-radius:18px;padding:16px 18px;box-shadow:0 6px 0 #E7B3BE}
-.sum h2{font:600 19px Fredoka,sans-serif;margin:0 0 8px}
-.sum dl{margin:0}
-.sum dt{color:var(--soft);font-size:14px;padding-top:8px;border-top:2px dotted var(--line)}
-.sum dt:first-child{border-top:0;padding-top:0}
-.sum dd{margin:0 0 8px;font-weight:700;font-size:17px}
-.note{margin:0;text-align:center;color:var(--soft);font-size:14px}
-footer{text-align:center;color:var(--soft);font-size:14px;margin-top:22px}
-#fx{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}
-.train-in{animation:chug 1.6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes chug{from{transform:translateX(-260px)}}
-@media(prefers-reduced-motion:reduce){.train-in,.stamp.pop{animation:none}#yes,#no,.btn,.chip span,.dots i{transition:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F9DCE2">
+  <title>Kereta Rindu · Tiket buat Diba</title>
+  <meta name="description" content="Kereta Rindu, Tegal ke Bogor, 20–22 Desember.">
+
+  <!-- preview link waktu dikirim lewat WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Diba, ada tiket buat kamu">
+  <meta property="og:description" content="Kereta Rindu · Tegal ke Bogor · 20–22 Desember">
+  <meta property="og:image" content="https://dvraaxx.github.io/date-bogor-diba/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
 <main class="stage">
-  <div class="dots" id="dots" aria-hidden="true"></div>
 
-  <section class="step" id="s-open" data-n="0">
+  <header class="topbar">
+    <span class="topbar-side" aria-hidden="true"></span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <button class="rain-btn" id="rainBtn" type="button" aria-label="Bikin hujan Bogor">
+      <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#hujan"/></svg>
+    </button>
+  </header>
+
+  <!-- 1. tiket -->
+  <section class="step" id="s-open">
     <h1 tabindex="-1">Diba, ada tiket buat kamu</h1>
     <div class="ticket" id="ticket">
       <div class="tk-top">
         <div class="tk-brand">Kereta Rindu</div>
         <div class="tk-no">No. 2012 · Kelas Sayang</div>
-        <svg class="train train-in" viewBox="0 0 190 70" aria-hidden="true">
-          <g fill="#F4FBF6" opacity=".9"><circle cx="150" cy="10" r="6"/><circle cx="162" cy="5" r="4"/><circle cx="140" cy="4" r="3"/></g>
-          <rect x="8" y="24" width="70" height="34" rx="8" fill="#FFF8F3"/>
-          <rect x="16" y="31" width="16" height="12" rx="3" fill="#2F6B4C"/><rect x="38" y="31" width="16" height="12" rx="3" fill="#2F6B4C"/><rect x="60" y="31" width="12" height="12" rx="3" fill="#2F6B4C"/>
-          <rect x="84" y="20" width="84" height="38" rx="10" fill="#C42F41"/>
-          <rect x="140" y="12" width="16" height="14" rx="3" fill="#8E1F2E"/>
-          <rect x="94" y="28" width="22" height="14" rx="4" fill="#FFF8F3"/>
-          <circle cx="132" cy="38" r="2.4" fill="#3E1424"/><circle cx="146" cy="38" r="2.4" fill="#3E1424"/>
-          <path d="M134 45q5 4 10 0" stroke="#3E1424" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <circle cx="129" cy="43" r="3" fill="#F49AAA"/><circle cx="150" cy="43" r="3" fill="#F49AAA"/>
-          <path d="M100 32c-2-3-7-1-5 3l5 5 5-5c2-4-3-6-5-3z" fill="#C42F41"/>
-          <rect x="78" y="44" width="8" height="5" fill="#3E1424"/>
-          <g fill="#3E1424"><circle cx="24" cy="60" r="7"/><circle cx="62" cy="60" r="7"/><circle cx="100" cy="60" r="7"/><circle cx="150" cy="60" r="7"/></g>
-          <g fill="#FFF8F3"><circle cx="24" cy="60" r="2.5"/><circle cx="62" cy="60" r="2.5"/><circle cx="100" cy="60" r="2.5"/><circle cx="150" cy="60" r="2.5"/></g>
-        </svg>
+        <img class="train train-in" src="assets/img/train.svg" alt="" width="190" height="70">
         <div class="rail"></div>
       </div>
       <div class="tk-route">
         <div><b>TEGAL</b><small>berangkat</small></div>
-        <svg viewBox="0 0 54 20" aria-hidden="true"><path d="M2 10h44m-8-7 8 7-8 7" fill="none" stroke="#2F6B4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 54 20" aria-hidden="true"><path d="M2 10h44m-8-7 8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div><b>BOGOR</b><small>tujuan</small></div>
       </div>
       <div class="tk-meta">
@@ -149,10 +59,11 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:22px}
       <div class="stamp" id="stamp" hidden>DITERIMA<small>20.12.26</small></div>
     </div>
     <p class="sub">Tapi tiketnya belum berlaku sebelum kamu jawab satu pertanyaan.</p>
-    <button class="btn primary wide" data-go="s-ask">Buka pertanyaannya</button>
+    <button class="btn primary wide" type="button" data-go="s-ask">Buka pertanyaannya</button>
   </section>
 
-  <section class="step" id="s-ask" data-n="1" hidden>
+  <!-- 2. pertanyaan -->
+  <section class="step" id="s-ask" hidden>
     <h1 tabindex="-1">Mau nggak ngedate sama abang di Bogor?</h1>
     <p class="sub">20 sampai 22 Desember. Kota hujan, kita berdua.</p>
     <div class="ask" id="ask">
@@ -162,35 +73,65 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:22px}
     <p class="nope" id="nope" aria-live="polite"></p>
   </section>
 
-  <section class="step" id="s-yay" data-n="2" hidden>
+  <!-- 3. dicap -->
+  <section class="step" id="s-yay" hidden>
     <h1 tabindex="-1">Yeayyy, tiketnya udah dicap!</h1>
     <div id="ticketSlot"></div>
-    <p class="sub">Abang udah siapin rencananya. Intip dulu yuk, geser kartunya ke samping.</p>
-    <button class="btn primary wide" data-go="s-plan">Lihat rencana kita</button>
+    <p class="sub">Abang udah siapin rencananya. Intip dulu yuk.</p>
+    <button class="btn primary wide" type="button" data-go="s-plan">Lihat rencana kita</button>
   </section>
 
-  <section class="step" id="s-plan" data-n="3" hidden>
+  <!-- 4. rencana -->
+  <section class="step" id="s-plan" hidden>
     <h1 tabindex="-1">Rencana tiga hari kita</h1>
+    <p class="sub">Geser kartunya ke samping.</p>
     <div class="days" id="days" tabindex="0" aria-label="Rencana per hari, geser ke samping"></div>
     <div class="daynav">
-      <button class="btn ghost" id="prev" type="button" aria-label="Hari sebelumnya">‹</button>
-      <span id="dayLabel">1 / 3</span>
-      <button class="btn ghost" id="next" type="button" aria-label="Hari berikutnya">›</button>
+      <button class="btn ghost round" id="prev" type="button" aria-label="Hari sebelumnya"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#kiri"/></svg></button>
+      <div class="daytabs" id="daytabs"></div>
+      <button class="btn ghost round" id="next" type="button" aria-label="Hari berikutnya"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#kanan"/></svg></button>
     </div>
-    <button class="btn primary wide" data-go="s-pick">Lanjut, giliran kamu milih</button>
+    <button class="btn primary wide" type="button" data-go="s-pack">Lanjut, siapin koper</button>
   </section>
 
-  <section class="step" id="s-pick" data-n="4" hidden>
+  <!-- 5. koper -->
+  <section class="step" id="s-pack" hidden>
+    <h1 tabindex="-1">Bantu abang siapin koper kamu</h1>
+    <p class="sub">Pilih yang perlu dibawa. Ada yang nyamar, hati-hati.</p>
+    <div class="koper-row">
+      <div class="koper" id="koper" aria-hidden="true"><div class="stickers" id="stickers"></div></div>
+      <div class="koper-info">
+        <b id="packCount">0 / 6</b>
+        <span>barang masuk koper</span>
+        <div class="meter"><i id="packBar"></i></div>
+      </div>
+    </div>
+    <p class="pack-msg" id="packMsg" aria-live="polite">Ketuk barangnya buat dimasukin.</p>
+    <div class="items" id="items"></div>
+    <button class="btn primary wide" type="button" id="packNext" data-go="s-coupon" disabled>Kopernya belum siap</button>
+  </section>
+
+  <!-- 6. kupon -->
+  <section class="step" id="s-coupon" hidden>
+    <h1 tabindex="-1">Abang punya kupon buat kamu</h1>
+    <p class="sub">Gosok pakai jari buat lihat isinya. Berlaku selama di Bogor.</p>
+    <div class="coupons" id="coupons"></div>
+    <button class="btn primary wide" type="button" data-go="s-pick">Lanjut</button>
+  </section>
+
+  <!-- 7. pilihan -->
+  <section class="step" id="s-pick" hidden>
     <h1 tabindex="-1">Sekarang giliran kamu milih</h1>
-    <div id="qs" style="display:grid;gap:14px"></div>
+    <div class="qs" id="qs"></div>
     <label class="big" for="wish">Satu permintaan buat abang</label>
     <textarea id="wish" placeholder="contoh: jangan telat jemput yaa"></textarea>
-    <button class="btn primary wide" data-go="s-end">Selesai</button>
+    <button class="btn primary wide" type="button" data-go="s-end">Selesai</button>
   </section>
 
-  <section class="step" id="s-end" data-n="5" hidden>
+  <!-- 8. sampai jumpa -->
+  <section class="step" id="s-end" hidden>
     <h1 tabindex="-1">Sampai ketemu di Bogor</h1>
-    <div class="count" id="count" aria-live="off">
+    <div class="count">
       <div><b id="cd-d">0</b><span>hari</span></div>
       <div><b id="cd-h">0</b><span>jam</span></div>
       <div><b id="cd-m">0</b><span>menit</span></div>
@@ -205,172 +146,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:22px}
 
   <footer>dibuat abang pelan-pelan, buat Diba 🤍</footer>
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-
-<script>
-{
-/* ====== UBAH DI SINI ====== */
-const WA_NUMBER = '6281366931586';  // nomor WA abang, format 62812xxxx. Kosongkan = Diba pilih kontak sendiri
-const MEET_AT = '2026-12-20T14:00:00+07:00';
-const DAYS = [
-  {day:'Minggu', date:'20 Des', title:'Datang, istirahat, sorenya ke Sentul', items:[
-    ['14.00','Abang jemput kamu, terus makan siang'],
-    ['15.00','Check-in, kamu rebahan dulu'],
-    ['17.30','IKEA Sentul City, makan malam di sana'],
-    ['19.30','Jalan-jalan di AEON Mall'],
-    ['20.15','Pulang, jam 9 udah di penginapan']]},
-  {day:'Senin', date:'21 Des', title:'Safari, Kebun Raya, lukis mug, kulineran', items:[
-    ['07.00','Berangkat ke Taman Safari'],
-    ['08.30','Safari Journey dan ketemu panda'],
-    ['14.15','Jalan sore di Kebun Raya'],
-    ['16.15','Lukis mug berdua di Visi Art'],
-    ['18.00','Kulineran di Surya Kencana'],
-    ['20.30','Pulang ke penginapan']]},
-  {day:'Selasa', date:'22 Des', title:'Pulang bareng ke Tegal', items:[
-    ['06.30','Sarapan dan check-out'],
-    ['08.30','Naik KRL ke Jatinegara'],
-    ['11.08','Kereta Tegal Bahari, kita duduk di sisi kiri'],
-    ['15.14','Sampai Tegal, abang anter']]}
-];
-const QUESTIONS = [
-  {id:'ikea', q:'Di IKEA mau makan apa?', opts:['Swedish meatballs','Hotdog','Es krim cone','Semuanya dong']},
-  {id:'mug', q:'Mug kita mau dilukis apa?', opts:['Kucing','Bunga-bunga','Muka kita berdua','Nama kita']},
-  {id:'jajan', q:'Jajan wajib di Surya Kencana?', opts:['Asinan','Martabak','Dua-duanya']},
-  {id:'outfit', q:'Outfit couple warna apa?', opts:['Putih','Hitam','Krem','Pink']},
-  {id:'foto', q:'Gaya foto andalan nanti?', opts:['Candid aja','Peace','Muka jelek bareng','Terserah abang']}
-];
-const NOPE = ['eh kok nggak?','yakin? 🥺','coba pikir lagi deh','tiketnya udah dibeli lho','tombolnya kabur tuh','masa tega sama abang','udah, pencet yang merah aja'];
-/* ========================== */
-
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $ = s => document.querySelector(s);
-const steps = [...document.querySelectorAll('.step')];
-const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let state = {step:'s-open', said:false, picks:{}, wish:''};
-try { Object.assign(state, JSON.parse(localStorage.getItem('dateBogor') || '{}')); } catch (e) {}
-const save = () => { try { localStorage.setItem('dateBogor', JSON.stringify(state)); } catch (e) {} };
-
-$('#dots').innerHTML = steps.map(() => '<i></i>').join('');
-
-function go(id) {
-  if (id !== 's-open' && id !== 's-ask' && !state.said) id = 's-ask';
-  steps.forEach(s => s.hidden = s.id !== id);
-  const n = +document.getElementById(id).dataset.n;
-  [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i === n));
-  state.step = id; save();
-  if (id === 's-end') renderEnd();
-  document.getElementById(id).querySelector('h1').focus();
-  scrollTo(0, 0);
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-go]');
-  if (b) go(b.dataset.go);
-});
-
-/* --- tombol Nggak yang kabur --- */
-const ask = $('#ask'), yes = $('#yes'), no = $('#no');
-let tries = 0, lastDodge = 0;
-function dodge(e) {
-  if (tries >= NOPE.length) return;
-  if (e) e.preventDefault();
-  if (performance.now() - lastDodge < 350) return;
-  lastDodge = performance.now();
-  const A = ask.getBoundingClientRect(), N = no.getBoundingClientRect(), Y = yes.getBoundingClientRect();
-  let x, y, k = 0;
-  do {
-    x = 10 + Math.random() * (A.width - N.width - 20);
-    y = 10 + Math.random() * (A.height - N.height - 20);
-    k++;
-  } while (k < 30 && x < Y.right - A.left + 8 && x + N.width > Y.left - A.left - 8 && y < Y.bottom - A.top + 8 && y + N.height > Y.top - A.top - 8);
-  no.style.transform = 'none';
-  no.style.left = x + 'px'; no.style.top = y + 'px';
-  $('#nope').textContent = NOPE[tries];
-  tries++;
-  yes.style.setProperty('--grow', Math.min(1 + tries * .12, 1.8));
-  if (tries >= NOPE.length) { no.textContent = 'Mau deh 🥺'; no.classList.replace('ghost', 'primary'); }
-}
-if (matchMedia('(pointer: fine)').matches) no.addEventListener('pointerenter', () => dodge());
-no.addEventListener('pointerdown', e => { if (tries < NOPE.length) dodge(e); });
-no.addEventListener('click', e => { if (tries < NOPE.length) dodge(e); else sayYes(); });
-yes.addEventListener('click', sayYes);
-
-function sayYes() {
-  state.said = true; save();
-  const t = $('#ticket');
-  $('#ticketSlot').appendChild(t);
-  t.classList.add('stamped');
-  const st = $('#stamp'); st.hidden = false;
-  st.classList.remove('pop'); void st.offsetWidth; st.classList.add('pop');
-  go('s-yay');
-  hearts();
-}
-
-/* --- kartu hari --- */
-const daysEl = $('#days');
-daysEl.innerHTML = DAYS.map(d => `<article class="day"><div class="when">${esc(d.day)}, ${esc(d.date)}</div><h2>${esc(d.title)}</h2><ol>${d.items.map(([t, x]) => `<li><time>${esc(t)}</time><span>${esc(x)}</span></li>`).join('')}</ol></article>`).join('');
-let di = 0;
-const cards = () => [...daysEl.children];
-function toDay(i) { di = Math.max(0, Math.min(DAYS.length - 1, i)); cards()[di].scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center'}); }
-$('#prev').addEventListener('click', () => toDay(di - 1));
-$('#next').addEventListener('click', () => toDay(di + 1));
-daysEl.addEventListener('keydown', e => { if (e.key === 'ArrowRight') toDay(di + 1); if (e.key === 'ArrowLeft') toDay(di - 1); });
-const dayWatch = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && en.intersectionRatio > .6) { di = cards().indexOf(en.target); $('#dayLabel').textContent = (di + 1) + ' / ' + DAYS.length; } }), {root: daysEl, threshold: [.6]});
-cards().forEach(c => dayWatch.observe(c));
-
-/* --- pilihan --- */
-$('#qs').innerHTML = QUESTIONS.map(q => `<fieldset><legend>${esc(q.q)}</legend><div class="chips">${q.opts.map((o, i) => `<label class="chip"><input type="radio" name="${q.id}" id="${q.id}-${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`).join('');
-QUESTIONS.forEach(q => { const v = state.picks[q.id]; if (v) { const r = [...document.getElementsByName(q.id)].find(x => x.value === v); if (r) r.checked = true; } });
-$('#qs').addEventListener('change', e => { state.picks[e.target.name] = e.target.value; save(); });
-const wish = $('#wish'); wish.value = state.wish || '';
-wish.addEventListener('input', () => { state.wish = wish.value; save(); });
-
-/* --- akhir --- */
-function lines() {
-  const out = [['Mau ngedate?', 'MAU 🤍']];
-  QUESTIONS.forEach(q => out.push([q.q, state.picks[q.id] || 'terserah abang']));
-  if (state.wish.trim()) out.push(['Permintaan', state.wish.trim()]);
-  return out;
-}
-function renderEnd() {
-  $('#sum').innerHTML = lines().map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
-  const text = 'Jawaban tiket Kereta Rindu dari Diba:\n' + lines().map(([k, v]) => '• ' + k + ' ' + v).join('\n') + '\n\nSampai ketemu di Bogor 🤍';
-  $('#wa').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
-  $('#copy').onclick = () => navigator.clipboard.writeText(text).then(() => $('#copied').textContent = 'Udah disalin, tinggal tempel ke chat abang.').catch(() => $('#copied').textContent = 'Gagal menyalin, kirim lewat tombol WhatsApp aja yaa.');
-}
-const target = new Date(MEET_AT).getTime();
-function tick() {
-  let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
-  const d = Math.floor(s / 86400); s %= 86400;
-  $('#cd-d').textContent = d; $('#cd-h').textContent = Math.floor(s / 3600);
-  $('#cd-m').textContent = Math.floor(s % 3600 / 60); $('#cd-s').textContent = s % 60;
-}
-tick(); const timer = setInterval(tick, 1000);
-
-/* --- hujan hati --- */
-const fx = $('#fx'), ctx = fx.getContext('2d');
-function hearts() {
-  if (reduce) return;
-  fx.width = innerWidth * devicePixelRatio; fx.height = innerHeight * devicePixelRatio;
-  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-  const cols = ['#C42F41', '#F49AAA', '#2F6B4C', '#FFF8F3'];
-  const ps = Array.from({length: 70}, () => ({x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .6, s: 7 + Math.random() * 9, v: 2 + Math.random() * 3, r: Math.random() * 6, c: cols[Math.floor(Math.random() * 4)]}));
-  const end = performance.now() + 3200;
-  (function frame(t) {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    ps.forEach(p => {
-      p.y += p.v; p.x += Math.sin((t / 400) + p.r) * .8;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.sin(p.r + t / 600) * .4); ctx.fillStyle = p.c; ctx.scale(p.s / 10, p.s / 10);
-      ctx.beginPath(); ctx.moveTo(0, 3); ctx.bezierCurveTo(0, 0, -5, -2, -5, 1); ctx.bezierCurveTo(-5, 4, 0, 7, 0, 9); ctx.bezierCurveTo(0, 7, 5, 4, 5, 1); ctx.bezierCurveTo(5, -2, 0, 0, 0, 3); ctx.fill();
-      ctx.restore();
-    });
-    if (t < end) requestAnimationFrame(frame); else ctx.clearRect(0, 0, innerWidth, innerHeight);
-  })(performance.now());
-}
-
-/* --- mulai --- */
-if (state.said) { $('#ticketSlot').appendChild($('#ticket')); $('#ticket').classList.add('stamped'); $('#stamp').hidden = false; }
-go(state.step || 's-open');
-}
-</script>
 </body>
 </html>

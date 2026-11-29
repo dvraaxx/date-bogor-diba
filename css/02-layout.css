@@ -1,0 +1,11 @@
+.stage{max-width:480px;margin:0 auto;min-height:100%;padding:12px max(16px,env(safe-area-inset-left,0px)) 28px;display:flex;flex-direction:column}
+.topbar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-bottom:10px}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
+.dots i.on{background:var(--red);width:22px;border-radius:5px}
+.dots i.done{background:var(--soft)}
+.rain-btn{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--soft);display:grid;place-items:center;cursor:pointer}
+.rain-btn:active{transform:scale(.92)}
+.step{flex:1;display:flex;flex-direction:column;gap:16px}
+.step[hidden]{display:none}
+footer{text-align:center;color:var(--soft);font-size:14px;margin-top:22px}

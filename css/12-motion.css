@@ -1,0 +1,4 @@
+@media (prefers-reduced-motion:reduce){
+  .train-in,.stamp.pop,.koper.bump,.item.shake,.stickers span{animation:none}
+  #yes,#no,.btn,.chip span,.dots i,.meter i,.item,.scratch,.toast{transition:none}
+}
