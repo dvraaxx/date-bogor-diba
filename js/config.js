@@ -83,17 +83,16 @@ export const CONFIG = {
     { title: 'Fotografer sabar', body: 'Foto sampai kamu puas, aku nggak boleh ngeluh.' },
   ],
 
-  // surat "Buka kalau…". unlock kosong = bisa dibuka kapan aja.
-  // Tulis ulang pakai kata-kata kamu sendiri biar makin kena 🤍
+  // surat "Buka kalau…". unlock kosong = bisa dibuka kapan aja. \n = ganti baris
   letters: [
     { title: 'Buka kalau kamu kangen aku', unlock: '',
-      body: 'Kalau lagi kangen, inget aja 20 Desember udah nggak lama lagi. Nanti kangennya aku bayar lunas di Bogor, sekalian sama martabak Surya Kencana 🤭' },
-    { title: 'Buka kalau kamu lagi capek', unlock: '',
-      body: 'Istirahat dulu ya sayang. Nggak usah maksain bales chat aku, aku nggak ke mana-mana kok. Minum air putih, makan, terus tidur yang cukup.' },
+      body: 'halo sayangg 🤭\nkalo lagi kangen sabar dulu yaa, tanggal 20 udah deket bangett\nnanti kangennya aku bayar lunas di bogor, sekalian martabak surya kencana\nsambil nunggu chat aku aja yaa, aku pasti bales' },
+    { title: 'Buka kalau kamu lagi kesel sama aku', unlock: '',
+      body: 'maaf yaa sayang kalo aku suka bikin km kesel\naku inget kok janji aku, aku coba berubah, bismillah\nkalo aku ngulangin lagi boleh tampol, tapi pelan aja yaa 🤭\naku sayang km' },
     { title: 'Buka pas kamu udah di kereta ke Bogor', unlock: '2026-12-20T05:00:00+07:00',
-      body: 'Hati-hati di jalan, sayang. Duduk yang nyaman, jangan lupa camilannya. Kabarin aku kalau udah deket, aku udah nungguin kamu 🚆' },
+      body: 'BISMILLAH, hati hati di jalan sayangg\njangan lupa baca doa yaa\nduduk yang nyaman, camilannya dimakan, mau tidur juga gapapa\naku udah nungguin km di stasiun\nkabarin aku kalo udah deket yaa' },
     { title: 'Buka setelah date kita selesai', unlock: '2026-12-22T15:14:00+07:00',
-      body: 'Makasih udah mau jauh-jauh ke Bogor dan nemenin aku tiga hari ini. Makasih juga buat Abi yang udah ngizinin. Semoga ini bukan yang terakhir yaa 🤍' },
+      body: 'makasih yaa sayang udah mau jauh jauh ke bogor\nmakasih juga buat abi yang udah ngizinin\ntiga hari kemarin bakal aku inget terus\nsemoga kita bisa kayak gini lagi, aamiin\naku sayang km 🤍' },
   ],
 
   // dipakai buat progres Kereta Rindu: kapan tiketnya dikirim, dan jarak Tegal–Bogor (garis lurus)
