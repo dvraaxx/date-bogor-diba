@@ -49,6 +49,21 @@ function setupCalendar() {
   $('#ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
 }
 
+/* progres Kereta Rindu: dari tiket dikirim sampai ketemu */
+function rindu() {
+  const start = new Date(CONFIG.sentAt).getTime(), meet = new Date(CONFIG.meetAt).getTime(), now = Date.now();
+  const p = Math.min(1, Math.max(0, (now - start) / (meet - start)));
+  const pct = Math.round(p * 100);
+  $('#rinduPct').textContent = `${pct}%`;
+  $('#rinduFill').style.width = `${p * 100}%`;
+  $('#rinduTrain').style.left = `${Math.min(88, Math.max(12, p * 100))}%`;
+  const km = Math.round(CONFIG.distanceKm * (1 - p));
+  $('#rinduNote').textContent = p >= 1
+    ? 'Kereta Rindu udah sampai. Jarak kita sekarang 0 km 🤍'
+    : `Kereta Rindu udah jalan ${pct}%. Jarak kita ± ${CONFIG.distanceKm} km, tanggal 20 nanti jadi 0 km 🤍`;
+  return km;
+}
+
 function tick() {
   const now = Date.now(), start = new Date(CONFIG.meetAt).getTime(), end = new Date(CONFIG.endAt).getTime();
   // pas trip dan setelahnya, hitung mundurnya diganti kalimat
@@ -69,6 +84,7 @@ function tick() {
 
 export function initEnd() {
   setupCalendar();
+  document.addEventListener('step', (e) => { if (e.detail === 's-end') requestAnimationFrame(rindu); });
   document.addEventListener('step', (e) => { if (e.detail === 's-end') render(); });
   tick();
   setInterval(tick, 1000);

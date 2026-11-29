@@ -7,3 +7,13 @@ legend{float:left;width:100%;font:700 18px/1.25 var(--serif);margin-bottom:10px}
 .chip input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
 label.big{font:700 26px/1.1 var(--script);color:var(--head)}
 textarea{width:100%;min-height:92px;font:500 16px/1.5 var(--body);color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px;resize:vertical}
+
+/* tanda tangan */
+.sign-wrap{display:grid;gap:8px}
+.sign-wrap .big{font:700 26px/1.1 var(--script);color:var(--head)}
+.sign-pad{position:relative;height:170px;-webkit-user-select:none;user-select:none;background:var(--paper);border-radius:18px;box-shadow:0 6px 0 var(--shadow);overflow:hidden}
+.sign-pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.sign-hint{position:absolute;left:0;right:0;top:46%;text-align:center;color:var(--soft);font:700 16px var(--body);pointer-events:none;transition:opacity .2s}
+.sign-hint.gone{opacity:0}
+.sign-line{position:absolute;left:24px;right:24px;bottom:34px;border-bottom:2px dashed var(--line);pointer-events:none}
+.sign-clear{justify-self:end;margin-top:-6px}

@@ -117,6 +117,7 @@
     </div>
     <p class="sub">Tapi tiketnya belum berlaku sebelum kamu jawab satu pertanyaan.</p>
     <button class="btn primary wide" type="button" data-go="s-ask">Buka pertanyaannya</button>
+    <button class="link" id="toLetters" type="button" hidden>udah pernah ke sini? langsung ke surat-surat 💌</button>
   </section>
 
   <!-- 3. pertanyaan -->
@@ -180,10 +181,27 @@
     <div class="qs" id="qs"></div>
     <label class="big" for="wish">Satu permintaan buat aku</label>
     <textarea id="wish" placeholder="contoh: jangan telat jemput yaa"></textarea>
-    <button class="btn primary wide" type="button" data-go="s-end">Selesai</button>
+    <div class="sign-wrap">
+      <span class="big" id="signLabel">Tanda tangan di sini biar tiketnya sah</span>
+      <div class="sign-pad">
+        <canvas id="sign" role="img" aria-labelledby="signLabel"></canvas>
+        <span class="sign-hint" id="signHint">gores pakai jari ✍️</span>
+        <span class="sign-line" aria-hidden="true"></span>
+      </div>
+      <button class="link sign-clear" id="signClear" type="button">hapus tanda tangan</button>
+    </div>
+    <button class="btn primary wide" type="button" data-go="s-letters">Selesai</button>
   </section>
 
-  <!-- 8. sampai jumpa -->
+  <!-- 9. surat-surat kecil -->
+  <section class="step" id="s-letters" hidden>
+    <h1 tabindex="-1">Ada surat-surat kecil buat kamu</h1>
+    <p class="sub">Yang ada gemboknya baru bisa dibuka pas waktunya. Jangan curang yaa 🤭</p>
+    <div class="letters" id="letters"></div>
+    <button class="btn primary wide" type="button" data-go="s-end">Lanjut</button>
+  </section>
+
+  <!-- 10. sampai jumpa -->
   <section class="step" id="s-end" hidden>
     <img class="sticker end-cat" src="assets/stickers/kucing-kalung.jpg" alt="" width="96" height="96">
     <h1 tabindex="-1">Sampai ketemu di Bogor, sayang</h1>
@@ -193,6 +211,16 @@
       <div><b id="cd-h">0</b><span>jam</span></div>
       <div><b id="cd-m">0</b><span>menit</span></div>
       <div><b id="cd-s">0</b><span>detik</span></div>
+    </div>
+    <div class="rindu" aria-live="off">
+      <div class="rindu-top"><span>Tegal</span><b id="rinduPct">0%</b><span>Bogor</span></div>
+      <div class="rindu-track"><i id="rinduFill"></i><img id="rinduTrain" src="assets/img/train.svg" alt="" width="72" height="27"></div>
+      <p id="rinduNote"></p>
+    </div>
+    <div class="final" id="final" hidden>
+      <h2>Tiket kamu, udah sah</h2>
+      <img id="finalImg" alt="Tiket Kereta Rindu atas nama Diba, lengkap dengan tanda tangan dan cap DITERIMA" width="1080" height="1350">
+      <button class="btn ghost wide" id="saveTicket" type="button">Simpan tiketnya ke galeri</button>
     </div>
     <div class="sum"><h2>Jawaban kamu</h2><dl id="sum"></dl></div>
     <a class="btn primary wide" id="wa" href="#" target="_blank" rel="noopener">Kirim jawaban ke aku</a>
@@ -216,6 +244,17 @@
     <p>Tiketnya udah dicap, sayang. Kita ke Bogor!</p>
     <div class="yay-ticket" id="ticketSlot"></div>
     <button class="btn primary wide" id="yayNext" type="button">Lihat rencana kita</button>
+  </div>
+</dialog>
+
+<!-- isi surat -->
+<dialog class="letter-dlg" id="note" aria-labelledby="noteTitle">
+  <div class="note-paper">
+    <p class="note-to">Untuk Diba,</p>
+    <h2 id="noteTitle"></h2>
+    <p class="note-body" id="noteBody"></p>
+    <p class="note-from">dari aku 🤍</p>
+    <button class="btn primary wide" id="noteClose" type="button">Tutup suratnya</button>
   </div>
 </dialog>
 

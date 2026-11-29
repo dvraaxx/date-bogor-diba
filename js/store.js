@@ -7,4 +7,5 @@ export const state = {
   coupons: [],
   picks: {},
   wish: '',
+  sign: '',
 };

@@ -1,7 +1,7 @@
 import { $, $$ } from './util.js';
 import { state } from './store.js';
 
-export const ORDER = ['s-letter', 's-pin', 's-open', 's-ask', 's-plan', 's-pack', 's-coupon', 's-pick', 's-end'];
+export const ORDER = ['s-letter', 's-pin', 's-open', 's-ask', 's-plan', 's-pack', 's-coupon', 's-pick', 's-letters', 's-end'];
 
 export function initSteps() {
   // titik progres nggak ngitung amplop dan PIN
@@ -14,8 +14,13 @@ export function initSteps() {
   // tombol back di HP pindah ke langkah sebelumnya, bukan keluar dari website
   history.replaceState({ id: 's-letter' }, '');
   window.addEventListener('popstate', (e) => {
-    const dlg = $('#yay');
-    if (dlg.open) { dlg.close(); return; }
+    // tombol back nutup popup yang lagi kebuka dulu
+    const dlg = document.querySelector('dialog[open]');
+    if (dlg) {
+      if (dlg.id !== 'yay') history.pushState(e.state, '');
+      dlg.close();
+      return;
+    }
     go(e.state?.id || 's-letter', { push: false });
   });
 }

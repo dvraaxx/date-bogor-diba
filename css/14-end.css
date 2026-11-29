@@ -1,0 +1,32 @@
+.end-cat{width:96px;height:96px;align-self:center;transform:rotate(-4deg);margin-bottom:2px}
+#s-end h1{text-align:center}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.count div{background:var(--deep);color:#fff;border-radius:16px;padding:12px 4px;text-align:center}
+.count b{display:block;font:700 clamp(26px,8vw,34px)/1 var(--serif);font-variant-numeric:tabular-nums}
+.count span{font-size:13px;opacity:.9}
+.sum{background:var(--paper);border-radius:18px;padding:16px 18px;box-shadow:0 6px 0 var(--shadow)}
+.sum h2{font:700 28px/1 var(--script);color:var(--accent);margin:0 0 10px}
+.sum dl{margin:0}
+.sum dt{color:var(--soft);font-size:14px;padding-top:8px;border-top:2px dotted var(--line)}
+.sum dt:first-child{border-top:0;padding-top:0}
+.sum dd{margin:0 0 8px;font-weight:700;font-size:17px}
+.count-note{margin:0;padding:16px;background:var(--deep);color:#fff;border-radius:16px;text-align:center;font:700 26px/1.2 var(--script)}
+.count-note[hidden],.count[hidden]{display:none}
+.ics{margin-top:-10px;font-size:14px}
+.note{margin:0;text-align:center;color:var(--soft);font-size:14px;min-height:22px}
+
+/* progres Kereta Rindu */
+.rindu{background:var(--paper);border-radius:18px;padding:14px 16px 12px;box-shadow:0 6px 0 var(--shadow)}
+.rindu-top{display:flex;justify-content:space-between;align-items:baseline;font:700 18px var(--serif)}
+.rindu-top b{font:700 15px var(--body);color:var(--accent-deep)}
+.rindu-track{position:relative;height:40px;margin:6px 4px 2px}
+.rindu-track::before{content:"";position:absolute;left:0;right:0;bottom:6px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px)}
+.rindu-track i{position:absolute;left:0;bottom:6px;height:6px;width:0;border-radius:3px;background:var(--deep);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.rindu-track img{position:absolute;bottom:9px;left:0;width:72px;height:auto;transform:translateX(-50%);transition:left 1.2s cubic-bezier(.2,.8,.2,1)}
+.rindu p{margin:4px 0 0;color:var(--soft);font-size:14px;line-height:1.45;text-align:center}
+
+/* tiket akhir yang bisa disimpan */
+.final{display:grid;gap:10px;text-align:center}
+.final[hidden]{display:none}
+.final h2{margin:0;font:700 28px/1 var(--script);color:var(--accent)}
+.final img{width:100%;height:auto;border-radius:16px;box-shadow:0 8px 0 var(--shadow);transform:rotate(-1.5deg)}

@@ -83,6 +83,23 @@ export const CONFIG = {
     { title: 'Fotografer sabar', body: 'Foto sampai kamu puas, aku nggak boleh ngeluh.' },
   ],
 
+  // surat "Buka kalau…". unlock kosong = bisa dibuka kapan aja.
+  // Tulis ulang pakai kata-kata kamu sendiri biar makin kena 🤍
+  letters: [
+    { title: 'Buka kalau kamu kangen aku', unlock: '',
+      body: 'Kalau lagi kangen, inget aja 20 Desember udah nggak lama lagi. Nanti kangennya aku bayar lunas di Bogor, sekalian sama martabak Surya Kencana 🤭' },
+    { title: 'Buka kalau kamu lagi capek', unlock: '',
+      body: 'Istirahat dulu ya sayang. Nggak usah maksain bales chat aku, aku nggak ke mana-mana kok. Minum air putih, makan, terus tidur yang cukup.' },
+    { title: 'Buka pas kamu udah di kereta ke Bogor', unlock: '2026-12-20T05:00:00+07:00',
+      body: 'Hati-hati di jalan, sayang. Duduk yang nyaman, jangan lupa camilannya. Kabarin aku kalau udah deket, aku udah nungguin kamu 🚆' },
+    { title: 'Buka setelah date kita selesai', unlock: '2026-12-22T15:14:00+07:00',
+      body: 'Makasih udah mau jauh-jauh ke Bogor dan nemenin aku tiga hari ini. Makasih juga buat Abi yang udah ngizinin. Semoga ini bukan yang terakhir yaa 🤍' },
+  ],
+
+  // dipakai buat progres Kereta Rindu: kapan tiketnya dikirim, dan jarak Tegal–Bogor (garis lurus)
+  sentAt: '2026-11-29T15:12:00+07:00',
+  distanceKm: 261,
+
   // pertanyaan pilihan
   questions: [
     { id: 'ikea',   q: 'Di IKEA mau makan apa?',         opts: ['Swedish meatballs', 'Hotdog', 'Es krim cone', 'Semuanya dong'] },

@@ -18,7 +18,8 @@ Bukan undangan biasa. Mulainya dari pesan rahasia yang dikunci PIN tanggal jadia
 | <img src="docs/screenshots/5-rencana.png" width="240" alt="Rencana tiga hari"> | **5. Rencana tiga hari**<br>Kartu per hari yang bisa digeser, lengkap sama ikon tiap kegiatan. |
 | <img src="docs/screenshots/6-koper.png" width="240" alt="Game siapin koper"> | **6. Mini game siapin koper**<br>Ada jebakannya: *laptop & tugas*, *gengsi*, sama *ngambek* nggak boleh masuk koper. |
 | <img src="docs/screenshots/7-kupon.png" width="240" alt="Kupon gosok"> | **7. Kupon gosok**<br>Tiga kupon yang dibuka pakai jari: bebas jajan, porter pribadi, sama fotografer sabar. |
-| <img src="docs/screenshots/8-sampai-ketemu.png" width="240" alt="Hitung mundur"> | **8. Pilihan & hitung mundur**<br>Menu IKEA, gambar mug, jajanan, warna outfit couple, gaya foto, sama satu permintaan. Semua jawabannya bisa langsung dikirim ke WhatsApp. |
+| <img src="docs/screenshots/8-surat.png" width="240" alt="Surat Buka kalau"> | **8. Pilihan, tanda tangan, dan surat "Buka kalau…"**<br>Diba milih menu IKEA, gambar mug, jajanan, outfit couple, gaya foto, nulis satu permintaan, terus **tanda tangan pakai jari** biar tiketnya sah. Abis itu ada 4 surat kecil. Dua bisa dibuka kapan aja, dua lagi **dikunci waktu**: baru kebuka pas Diba udah di kereta ke Bogor, dan setelah date-nya selesai. |
+| <img src="docs/screenshots/9b-tiket-sah.png" width="240" alt="Tiket sah"> | **9. Sampai ketemu di Bogor**<br>Hitung mundur, **progres Kereta Rindu** (jarak Tegal–Bogor ± 261 km yang makin dekat tiap hari), dan **tiket yang udah sah**: lengkap sama pilihan dan tanda tangan Diba plus cap DITERIMA, bisa disimpan ke galeri atau dibagiin ke story. Semua jawabannya juga bisa langsung dikirim ke WhatsApp. |
 
 **Bonus kecil:**
 
@@ -29,7 +30,7 @@ Bukan undangan biasa. Mulainya dari pesan rahasia yang dikunci PIN tanggal jadia
 - 📅 **Simpan ke kalender.** Ada link Google Calendar, plus file `.ics` buat iPhone (pakai pengingat H-1).
 - ⏳ **Hitung mundur yang tahu waktu.** Selama 20–22 Des tulisannya jadi "Lagi di Bogor bareng aku 🤍". Setelahnya jadi "Makasih udah mau ke Bogor 🤍".
 
-Tiap link dibuka, semuanya mulai lagi dari amplop.
+Tiap link dibuka, semuanya mulai lagi dari amplop. Kalau Diba udah pernah sampai akhir, di halaman tiket muncul jalan pintas *"langsung ke surat-surat 💌"*, jadi pas tanggal 20 dia gampang buka surat yang baru kebuka.
 
 ## 🗂️ Struktur
 
@@ -49,10 +50,11 @@ date-bogor-diba/
 │   ├── 09-plan.css
 │   ├── 10-packing.css
 │   ├── 11-coupons.css
-│   ├── 12-pick.css
-│   ├── 13-end.css
-│   ├── 14-toast-fx.css
-│   └── 15-motion.css         # versi tenang buat yang matiin animasi
+│   ├── 12-pick.css           # pilihan + kotak tanda tangan
+│   ├── 13-letters.css        # surat "Buka kalau…" + kertas surat
+│   ├── 14-end.css            # hitung mundur, progres Kereta Rindu, tiket sah
+│   ├── 15-toast-fx.css
+│   └── 16-motion.css         # versi tenang buat yang matiin animasi
 ├── js/
 │   ├── config.js             # ⭐ SEMUA ISI ADA DI SINI
 │   ├── main.js               # titik awal
@@ -64,6 +66,9 @@ date-bogor-diba/
 │   ├── ask.js                # tombol Nggak + foto kucing
 │   ├── celebrate.js          # popup + konfeti
 │   ├── plan.js · packing.js · coupons.js · pick.js
+│   ├── sign.js               # tanda tangan pakai jari
+│   ├── letters.js            # surat yang dikunci waktu
+│   ├── ticketimg.js          # gambar tiket sah (canvas) + simpan/bagikan
 │   ├── end.js                # hitung mundur, kirim WA, kalender
 │   ├── fx.js                 # hujan Bogor, toast
 │   └── util.js
@@ -79,7 +84,7 @@ Nggak pakai framework atau build apa pun. HTML, CSS, dan JavaScript biasa.
 
 ## ✏️ Ubah isi
 
-Semua teks ada di [`js/config.js`](js/config.js): `clues`, `waNumber`, `meetAt`, `endAt`, `calendarTitle`, `catStart` + `nope` (kalimat + foto kucing), `days`, `packing`, `coupons`, `questions`.
+Semua teks ada di [`js/config.js`](js/config.js): `clues`, `waNumber`, `meetAt`, `endAt`, `calendarTitle`, `letters` (isi surat + kapan kebukanya), `sentAt`, `distanceKm`, `catStart` + `nope` (kalimat + foto kucing), `days`, `packing`, `coupons`, `questions`.
 
 **Ganti foto kucing:** taruh gambar baru di `assets/stickers/` (paling bagus persegi), terus tulis nama filenya di `nope` dalam `js/config.js`.
 
