@@ -2,7 +2,7 @@
 
 > Tiket kecil buat ngajak Diba ngedate di Bogor, **20–22 Desember 2026**.
 
-![Preview Kereta Rindu](assets/img/og.png)
+![Preview link Kereta Rindu](assets/img/og.jpg)
 
 Bukan undangan biasa. Mulainya dari pesan rahasia yang dikunci PIN tanggal jadian, isinya tiket kereta Tegal → Bogor atas nama Diba. Tiketnya baru berlaku kalau dia jawab satu pertanyaan, dan jawabannya cuma boleh satu 😤
 
@@ -61,7 +61,7 @@ date-bogor-diba/
 ├── assets/
 │   ├── icons.svg             # semua ikon garis
 │   ├── stickers/             # 7 foto kucing sedih + 6 kucing seneng (kucing-*.jpg)
-│   ├── img/                  # kereta, favicon, gambar preview WA
+│   ├── img/                  # kereta, favicon, og.jpg (gambar preview link)
 │   └── fonts/                # Dancing Script, Playfair Display, Quicksand, Space Mono (OFL)
 └── docs/screenshots/
 ```
@@ -95,6 +95,9 @@ python3 -m http.server 8000
 ```
 
 ## 🌐 Online
+
+Pas link dikirim lewat WhatsApp, yang muncul gambar amplop rahasia, judul *"psst… ada pesan rahasia buat kamu 💌"*, sama deskripsinya. Tiketnya tetap jadi kejutan.
+
 
 GitHub Pages: **Settings → Pages → Branch `main` / root → Save**.
 
