@@ -20,7 +20,14 @@ Bukan undangan biasa. Mulainya dari pesan rahasia yang dikunci PIN tanggal jadia
 | <img src="docs/screenshots/7-kupon.png" width="240" alt="Kupon gosok"> | **7. Kupon gosok**<br>Tiga kupon yang dibuka pakai jari: bebas jajan, porter pribadi, sama fotografer sabar. |
 | <img src="docs/screenshots/8-sampai-ketemu.png" width="240" alt="Hitung mundur"> | **8. Pilihan & hitung mundur**<br>Menu IKEA, gambar mug, jajanan, warna outfit couple, gaya foto, sama satu permintaan. Semua jawabannya bisa langsung dikirim ke WhatsApp. |
 
-**Bonus:** pencet ikon awan di pojok kanan atas. Bogor kan kota hujan ☔
+**Bonus kecil:**
+
+- 🎵 **Kotak musik.** Lagu kotak musik pelan mulai pas amplop dibuka. Lagunya dibikin langsung pakai Web Audio, jadi nggak ada file mp3. Bisa dimatiin dari ikon not balok di kiri atas.
+- ☔ **Hujan Bogor.** Pencet ikon awan di kanan atas.
+- 📳 **Getar halus** di HP Android pas salah PIN, pencet Nggak, sama pas Yeayyy.
+- ↩️ **Tombol back HP** balik ke langkah sebelumnya, nggak langsung keluar dari website.
+- 📅 **Simpan ke kalender.** Ada link Google Calendar, plus file `.ics` buat iPhone (pakai pengingat H-1).
+- ⏳ **Hitung mundur yang tahu waktu.** Selama 20–22 Des tulisannya jadi "Lagi di Bogor bareng aku 🤍". Setelahnya jadi "Makasih udah mau ke Bogor 🤍".
 
 Tiap link dibuka, semuanya mulai lagi dari amplop.
 
@@ -52,10 +59,12 @@ date-bogor-diba/
 │   ├── steps.js              # pindah langkah
 │   ├── store.js              # jawaban selama halaman dibuka
 │   ├── letter.js             # amplop pesan rahasia
+│   ├── sound.js              # kotak musik + efek bunyi (Web Audio)
 │   ├── pin.js                # PIN, clue, cek hash
 │   ├── ask.js                # tombol Nggak + foto kucing
 │   ├── celebrate.js          # popup + konfeti
-│   ├── plan.js · packing.js · coupons.js · pick.js · end.js
+│   ├── plan.js · packing.js · coupons.js · pick.js
+│   ├── end.js                # hitung mundur, kirim WA, kalender
 │   ├── fx.js                 # hujan Bogor, toast
 │   └── util.js
 ├── assets/
@@ -70,7 +79,7 @@ Nggak pakai framework atau build apa pun. HTML, CSS, dan JavaScript biasa.
 
 ## ✏️ Ubah isi
 
-Semua teks ada di [`js/config.js`](js/config.js): `clues`, `waNumber`, `meetAt`, `catStart` + `nope` (kalimat + foto kucing), `days`, `packing`, `coupons`, `questions`.
+Semua teks ada di [`js/config.js`](js/config.js): `clues`, `waNumber`, `meetAt`, `endAt`, `calendarTitle`, `catStart` + `nope` (kalimat + foto kucing), `days`, `packing`, `coupons`, `questions`.
 
 **Ganti foto kucing:** taruh gambar baru di `assets/stickers/` (paling bagus persegi), terus tulis nama filenya di `nope` dalam `js/config.js`.
 

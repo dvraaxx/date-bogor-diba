@@ -1,4 +1,4 @@
-import { $, replay } from './util.js';
+import { $, replay, buzz } from './util.js';
 import { CONFIG } from './config.js';
 import { state } from './store.js';
 import { openCelebration } from './celebrate.js';
@@ -40,6 +40,7 @@ export function initAsk() {
     cat.src = sticker(mood);
     cat.alt = 'Kucing yang sedih';
     replay(cat, 'pop');
+    buzz(25);
     say.textContent = line;
     triesEl.textContent = `udah ${tries}x pencet Nggak`;
     yes.style.setProperty('--grow', Math.min(1 + tries * 0.1, 1.6));

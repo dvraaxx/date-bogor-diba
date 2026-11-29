@@ -20,6 +20,10 @@ export const CONFIG = {
 
   // waktu ketemu, buat hitung mundur
   meetAt: '2026-12-20T14:00:00+07:00',
+  // waktu sampai Tegal, buat status setelah trip dan event kalender
+  endAt: '2026-12-22T15:14:00+07:00',
+  calendarTitle: 'Date di Bogor 🤍',
+  calendarPlace: 'Bogor',
 
   // kalimat + foto kucing tiap kali tombol "Nggak" dipencet (file di assets/stickers/)
   catStart: 'mohon-pita.jpg',

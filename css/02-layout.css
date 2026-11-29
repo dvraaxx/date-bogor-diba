@@ -9,4 +9,7 @@
 .rain-btn:active{transform:scale(.92)}
 .step{flex:1;display:flex;flex-direction:column;gap:16px}
 .step[hidden]{display:none}
+/* tombol musik di kiri, hujan di kanan */
+#soundBtn[aria-pressed="true"]{color:var(--accent)}
+.noscript{max-width:440px;margin:40px auto;padding:16px 20px;background:var(--paper);border-radius:16px;text-align:center;font-weight:700}
 footer{text-align:center;color:var(--soft);font-size:14px;margin-top:22px}

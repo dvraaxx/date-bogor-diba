@@ -1,4 +1,5 @@
-import { $, $$, replay } from './util.js';
+import { $, $$, replay, buzz } from './util.js';
+import { chime } from './sound.js';
 import { CONFIG } from './config.js';
 import { state } from './store.js';
 import { go } from './steps.js';
@@ -58,12 +59,15 @@ export function initPin() {
       $('#pinCat').alt = 'Kucing yang senyum';
       msg.textContent = 'Bener! Ternyata kamu inget 🤍';
       state.unlocked = true;
-      setTimeout(() => go('s-open'), 900);
+      chime();
+      buzz(40);
+      setTimeout(() => go('s-open', { replace: true }), 900);
       return;
     }
     wrong++;
     msg.textContent = wrong === 1 ? 'Hmm, bukan itu. Masa lupa? 🥺' : wrong === 2 ? 'Salah lagi, coba inget-inget' : 'Nih aku kasih clue ya';
     replay(boxes, 'shake');
+    buzz([30, 60, 30]);
     pin = '';
     draw();
     if (wrong >= 3 && clueAt === 0) showClue();

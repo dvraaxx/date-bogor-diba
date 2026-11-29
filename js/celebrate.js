@@ -1,4 +1,5 @@
-import { $, reduceMotion } from './util.js';
+import { $, reduceMotion, buzz } from './util.js';
+import { pop } from './sound.js';
 import { go } from './steps.js';
 
 const COLORS = ['#B5655B', '#D9A59A', '#5E7A5F', '#D9A441', '#FFFFFF', '#A8BFA5'];
@@ -64,12 +65,18 @@ export function openCelebration() {
   if (typeof dlg.showModal !== 'function') { go('s-plan'); return; }
   dlg.showModal();
   $('#yayTitle').focus();
+  pop();
+  buzz([60, 40, 90]);
   confetti($('#yayFx'));
 }
 
 export function initCelebration() {
   const dlg = $('#yay');
-  const next = () => { cancelAnimationFrame(raf); if (dlg.open) dlg.close(); go('s-plan'); };
-  $('#yayNext').addEventListener('click', next);
-  dlg.addEventListener('cancel', (e) => { e.preventDefault(); next(); });
+  // tutup popup dengan cara apa pun (tombol, Esc, back) = lanjut ke rencana
+  $('#yayNext').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => {
+    cancelAnimationFrame(raf);
+    $('#ticketHome').appendChild($('#ticket'));
+    go('s-plan');
+  });
 }

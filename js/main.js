@@ -12,8 +12,10 @@ import { initCoupons } from './coupons.js';
 import { initPick } from './pick.js';
 import { initEnd } from './end.js';
 import { rain, toast } from './fx.js';
+import { initSound } from './sound.js';
 
 initSteps();
+initSound();
 initLetter();
 initPin();
 initAsk();

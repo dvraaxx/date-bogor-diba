@@ -33,10 +33,13 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
+<noscript><p class="noscript">Buka pakai Chrome atau Safari yang JavaScript-nya nyala ya, biar pesannya bisa dibuka 🤍</p></noscript>
 <main class="stage">
 
   <header class="topbar" id="topbar" hidden>
-    <span aria-hidden="true"></span>
+    <button class="rain-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Nyalakan musik">
+      <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#musik-mati"/></svg>
+    </button>
     <div class="dots" id="dots" aria-hidden="true"></div>
     <button class="rain-btn" id="rainBtn" type="button" aria-label="Bikin hujan Bogor">
       <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#hujan"/></svg>
@@ -184,7 +187,8 @@
   <section class="step" id="s-end" hidden>
     <img class="sticker end-cat" src="assets/stickers/kucing-kalung.jpg" alt="" width="96" height="96">
     <h1 tabindex="-1">Sampai ketemu di Bogor, sayang</h1>
-    <div class="count">
+    <p class="count-note" id="countNote" hidden></p>
+    <div class="count" id="count">
       <div><b id="cd-d">0</b><span>hari</span></div>
       <div><b id="cd-h">0</b><span>jam</span></div>
       <div><b id="cd-m">0</b><span>menit</span></div>
@@ -192,6 +196,8 @@
     </div>
     <div class="sum"><h2>Jawaban kamu</h2><dl id="sum"></dl></div>
     <a class="btn primary wide" id="wa" href="#" target="_blank" rel="noopener">Kirim jawaban ke aku</a>
+    <a class="btn ghost wide" id="cal" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#kalender"/></svg>Simpan ke kalender</a>
+    <a class="link ics" id="ics" href="#" download="date-bogor.ics">pakai iPhone? unduh file kalender</a>
     <button class="btn ghost wide" id="copy" type="button">Salin jawaban</button>
     <p class="note" id="copied" aria-live="polite"></p>
     <button class="link" type="button" data-go="s-plan">lihat rencananya lagi</button>

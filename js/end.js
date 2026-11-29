@@ -27,8 +27,39 @@ function render() {
   };
 }
 
+/* link Google Calendar + file .ics buat iPhone */
+const stamp = (iso) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+function calendarDetails() {
+  return CONFIG.days.map((d) => `${d.day}, ${d.date}\n${d.items.map(([t, x]) => `${t}  ${x}`).join('\n')}`).join('\n\n');
+}
+function setupCalendar() {
+  const dates = `${stamp(CONFIG.meetAt)}/${stamp(CONFIG.endAt)}`;
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: CONFIG.calendarTitle, dates, details: calendarDetails(), location: CONFIG.calendarPlace });
+  $("#cal").href = `https://calendar.google.com/calendar/render?${q.toString().replace(/\+/g, "%20")}`;
+
+  const esc = (t) => t.replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kereta Rindu//ID', 'BEGIN:VEVENT',
+    `UID:kereta-rindu-${stamp(CONFIG.meetAt)}@dvraaxx.github.io`, `DTSTAMP:${stamp(new Date().toISOString())}`,
+    `DTSTART:${stamp(CONFIG.meetAt)}`, `DTEND:${stamp(CONFIG.endAt)}`,
+    `SUMMARY:${esc(CONFIG.calendarTitle)}`, `LOCATION:${esc(CONFIG.calendarPlace)}`, `DESCRIPTION:${esc(calendarDetails())}`,
+    'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Besok ke Bogor 🤍', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR',
+  ].join('\r\n');
+  $('#ics').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+}
+
 function tick() {
-  let s = Math.max(0, Math.floor((new Date(CONFIG.meetAt).getTime() - Date.now()) / 1000));
+  const now = Date.now(), start = new Date(CONFIG.meetAt).getTime(), end = new Date(CONFIG.endAt).getTime();
+  // pas trip dan setelahnya, hitung mundurnya diganti kalimat
+  if (now >= start) {
+    $('#count').hidden = true;
+    const note = $('#countNote');
+    note.hidden = false;
+    note.textContent = now < end ? 'Lagi di Bogor bareng aku 🤍' : 'Makasih udah mau ke Bogor 🤍';
+    return;
+  }
+  let s = Math.max(0, Math.floor((start - now) / 1000));
   const d = Math.floor(s / 86400); s %= 86400;
   $('#cd-d').textContent = d;
   $('#cd-h').textContent = Math.floor(s / 3600);
@@ -37,6 +68,7 @@ function tick() {
 }
 
 export function initEnd() {
+  setupCalendar();
   document.addEventListener('step', (e) => { if (e.detail === 's-end') render(); });
   tick();
   setInterval(tick, 1000);

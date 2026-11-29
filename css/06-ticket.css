@@ -21,7 +21,7 @@
 .bar{height:38px;flex:1;max-width:190px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
 .stub p{margin:0;font:400 12px/1.4 var(--mono);color:var(--soft);text-align:right}
 .ticket.stamped .stub p{visibility:hidden}
-.stamp{position:absolute;right:18px;bottom:4px;width:92px;height:92px;border:4px solid var(--accent-deep);border-radius:50%;color:var(--accent-deep);display:grid;place-items:center;align-content:center;text-align:center;font:700 14px/1.1 var(--body);letter-spacing:.04em;transform:rotate(-14deg);opacity:.92;background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.stamp{position:absolute;right:18px;bottom:4px;width:92px;height:92px;border:4px solid var(--accent-deep);border-radius:50%;color:var(--accent-deep);display:grid;place-items:center;align-content:center;text-align:center;font:700 14px/1.1 var(--body);letter-spacing:.04em;transform:rotate(-14deg);opacity:.92;background:rgba(255,252,247,.7);background:color-mix(in srgb,var(--paper) 70%,transparent)}
 .stamp[hidden]{display:none}
 .stamp small{display:block;font:400 11px var(--mono);margin-top:2px;letter-spacing:0}
 .stamp.pop{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) .9s both}
