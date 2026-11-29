@@ -19,7 +19,7 @@ export const CONFIG = {
   waNumber: '6281366931586',
 
   // waktu ketemu, buat hitung mundur
-  meetAt: '2026-12-20T14:00:00+07:00',
+  meetAt: '2026-12-20T11:00:00+07:00',
   // waktu sampai Tegal, buat status setelah trip dan event kalender
   endAt: '2026-12-22T15:14:00+07:00',
   calendarTitle: 'Date di Bogor 🤍',
@@ -40,8 +40,9 @@ export const CONFIG = {
   // jadwal: [jam, kegiatan, ikon]. Ikon ada di assets/icons.svg
   days: [
     { day: 'Minggu', date: '20 Des', short: 'Min', title: 'Datang, istirahat, sorenya ke Sentul', items: [
-      ['14.00', 'Aku jemput kamu, terus makan siang', 'mobil'],
-      ['15.00', 'Check-in, kamu rebahan dulu', 'kasur'],
+      ['11.00', 'Aku jemput kamu, aku udah OTW dari jam 10', 'mobil'],
+      ['12.00', 'Makan siang dulu', 'mangkok'],
+      ['14.00', 'Check-in, kamu rebahan dulu', 'kasur'],
       ['17.30', 'IKEA Sentul City, makan malam di sana', 'tas'],
       ['19.30', 'Jalan-jalan di AEON Mall', 'toko'],
       ['20.15', 'Pulang, jam 9 udah di penginapan', 'bulan'],
@@ -55,8 +56,8 @@ export const CONFIG = {
       ['20.30', 'Pulang ke penginapan', 'bulan'],
     ]},
     { day: 'Selasa', date: '22 Des', short: 'Sel', title: 'Pulang bareng ke Tegal', items: [
-      ['06.30', 'Sarapan dan check-out', 'kopi'],
-      ['08.30', 'Naik KRL ke Jatinegara', 'kereta'],
+      ['06.00', 'Sarapan dan check-out', 'kopi'],
+      ['07.30', 'Naik KRL ke Jatinegara, biar nggak telat', 'kereta'],
       ['11.08', 'Kereta Tegal Bahari, kita duduk di sisi kiri', 'kereta'],
       ['15.14', 'Sampai Tegal, aku anter sampai rumah', 'hati'],
     ]},
