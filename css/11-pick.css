@@ -4,6 +4,6 @@ legend{float:left;width:100%;font:700 18px/1.25 var(--serif);margin-bottom:10px}
 .chips{clear:both;display:flex;flex-wrap:wrap;gap:8px}
 .chip input{position:absolute;opacity:0;pointer-events:none}
 .chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.chip input:checked+span{background:var(--pink);border-color:var(--pink);color:#fff}
-label.big{font:700 26px/1.1 var(--script);color:var(--plum)}
+.chip input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+label.big{font:700 26px/1.1 var(--script);color:var(--head)}
 textarea{width:100%;min-height:92px;font:500 16px/1.5 var(--body);color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px;resize:vertical}

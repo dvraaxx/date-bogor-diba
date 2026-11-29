@@ -34,7 +34,7 @@ export function rain() {
   animate(ps, (p) => {
     p.y += p.v; p.x -= p.v * 0.15;
     if (p.y > innerHeight) { p.y = -20; p.x = Math.random() * innerWidth * 1.2; }
-    ctx.strokeStyle = 'rgba(62,20,36,.35)';
+    ctx.strokeStyle = 'rgba(62,48,42,.32)';
     ctx.lineWidth = 2;
     ctx.lineCap = 'round';
     ctx.beginPath();

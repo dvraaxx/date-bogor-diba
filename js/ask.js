@@ -3,7 +3,7 @@ import { CONFIG } from './config.js';
 import { state } from './store.js';
 import { openCelebration } from './celebrate.js';
 
-const sticker = (name) => `assets/stickers/kucing-${name}.svg`;
+const sticker = (file) => `assets/stickers/${file}`;
 
 export function initAsk() {
   const ask = $('#ask'), yes = $('#yes'), no = $('#no');
@@ -38,7 +38,7 @@ export function initAsk() {
     const [line, mood] = CONFIG.nope[tries];
     tries++;
     cat.src = sticker(mood);
-    cat.alt = `Kucing ${mood}`;
+    cat.alt = 'Kucing yang sedih';
     replay(cat, 'pop');
     say.textContent = line;
     triesEl.textContent = `udah ${tries}x pencet Nggak`;
@@ -57,7 +57,6 @@ export function initAsk() {
 
   function sayYes() {
     state.said = true;
-    cat.src = sticker('seneng');
     say.textContent = 'yeay!';
     openCelebration();
   }

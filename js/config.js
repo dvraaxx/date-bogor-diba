@@ -21,16 +21,16 @@ export const CONFIG = {
   // waktu ketemu, buat hitung mundur
   meetAt: '2026-12-20T14:00:00+07:00',
 
-  // kalimat + stiker kucing tiap kali tombol "Nggak" dipencet
-  // stiker ada di assets/stickers/kucing-<nama>.svg, bisa diganti gambar sendiri
+  // kalimat + foto kucing tiap kali tombol "Nggak" dipencet (file di assets/stickers/)
+  catStart: 'mohon-pita.jpg',
   nope: [
-    ['kok nggak? 🥺', 'sedih'],
-    ['yakin, sayang?', 'nangis'],
-    ['pliss, pikir lagi', 'mohon'],
-    ['tiketnya udah dibeli lho', 'mewek'],
-    ['tombolnya kabur tuh, hehe', 'sedih'],
-    ['masa tega sama aku', 'nangis'],
-    ['udah, pencet Mau aja', 'mohon'],
+    ['kok nggak? 🥺', 'tetes-biru.jpg'],
+    ['yakin, sayang?', 'nunduk.jpg'],
+    ['pliss, pikir lagi', 'please.jpg'],
+    ['tiketnya udah dibeli lho', 'nangis-putih.jpg'],
+    ['aku nungguin di sini…', 'ngintip.jpg'],
+    ['masa tega sama aku', 'mewek.jpg'],
+    ['udah, pencet Mau aja', 'mohon-pita.jpg'],
   ],
 
   // jadwal: [jam, kegiatan, ikon]. Ikon ada di assets/icons.svg

@@ -1,7 +1,7 @@
 import { $, reduceMotion } from './util.js';
 import { go } from './steps.js';
 
-const COLORS = ['#E8538A', '#F7A1C0', '#7C2550', '#F6B94A', '#FFFFFF', '#B8306A'];
+const COLORS = ['#B5655B', '#D9A59A', '#5E7A5F', '#D9A441', '#FFFFFF', '#A8BFA5'];
 let raf = null;
 
 function confetti(canvas) {

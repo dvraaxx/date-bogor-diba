@@ -1,7 +1,7 @@
 /* VOICE occasion: manis, iseng, romantis, kayak surat cinta yang bisa dipencet
    IDEA tiket kereta "Kereta Rindu" Tegal ke Bogor, dibuka pakai PIN tanggal jadian
    PICTURE tiket, kereta kecil, stiker kucing, koper, kupon gosok, perayaan
-   COLOUR pink susu #FFE3EC, berry #5B1A36, pink #E8538A, pink tua #B8306A, plum #7C2550, kertas #FFF8FB
+   COLOUR linen #F5EFE6, kopi #3E302A, terakota #B5655B, sage #5E7A5F, pasir #EADCCB, kertas #FFFCF7
    TYPE Dancing Script buat judul, Playfair Display buat nama kota & judul kartu, Quicksand buat teks, Space Mono cuma di kode tiket
    LAYOUT satu kolom 480px di tengah; tiap langkah satu layar; tombol besar buat jempol */
 
@@ -15,9 +15,10 @@
 
 :root{
   color-scheme:light;
-  --bg:#FFE3EC; --ink:#5B1A36; --soft:#94476A; --paper:#FFF8FB;
-  --pink:#E8538A; --pink-deep:#B8306A; --plum:#7C2550; --rose:#F7A1C0; --blush:#FFD0DF;
-  --line:#F5BCD0; --shadow:#F2AFC6;
+  --bg:#F5EFE6; --ink:#3E302A; --soft:#7B6A5F; --paper:#FFFCF7; --head:#4A3730;
+  --accent:#B5655B; --accent-deep:#8C4A42; --accent-soft:#D9A59A; --tint:#F2E6DA;
+  --deep:#5E7A5F; --deep-dark:#435A45;
+  --line:#E6D8C8; --shadow:#E2D2C0;
   --script:"Dancing Script",cursive;
   --serif:"Playfair Display",Georgia,serif;
   --body:Quicksand,system-ui,sans-serif;
@@ -28,9 +29,9 @@
 html,body{height:100%}
 body{
   margin:0;color:var(--ink);font:500 16px/1.55 var(--body);overflow-x:clip;
-  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='120'%3E%3Cg fill='none' stroke='%23E8538A' stroke-opacity='.16' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 12v9M70 92v9'/%3E%3Cpath d='M50 18c-3 5-5 8-5 11a5 5 0 0 0 10 0c0-3-2-6-5-11z'/%3E%3Cpath d='M22 76c0-3-4-4-5-1-1-3-5-2-5 1 0 3 5 6 5 6s5-3 5-6z'/%3E%3Cpath d='M86 46c0-3-4-4-5-1-1-3-5-2-5 1 0 3 5 6 5 6s5-3 5-6z'/%3E%3C/g%3E%3C/svg%3E");
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='130'%3E%3Cg fill='none' stroke='%237B6A5F' stroke-opacity='.13' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 12v9M76 98v9'/%3E%3Cpath d='M54 18c-3 5-5 8-5 11a5 5 0 0 0 10 0c0-3-2-6-5-11z'/%3E%3Cpath d='M20 92c0-8 6-14 16-14 0 9-6 14-16 14zM20 92l9-8'/%3E%3Cpath d='M92 40c-7 0-12-5-12-13 8 0 12 5 12 13zM92 40l-7-7'/%3E%3C/g%3E%3C/svg%3E");
 }
-h1{font:700 clamp(34px,9.6vw,46px)/1.05 var(--script);color:var(--plum);margin:2px 0 0;text-wrap:balance}
+h1{font:700 clamp(34px,9.6vw,46px)/1.05 var(--script);color:var(--head);margin:2px 0 0;text-wrap:balance}
 h1:focus{outline:none}
 h2{font-family:var(--serif);font-weight:700}
 .sub{margin:0;color:var(--soft);font-size:17px}

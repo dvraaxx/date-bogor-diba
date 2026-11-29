@@ -3,8 +3,8 @@
 .topbar[hidden]{display:none}
 .dots{display:flex;gap:6px;justify-content:center}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
-.dots i.on{background:var(--pink);width:22px;border-radius:5px}
-.dots i.done{background:var(--rose)}
+.dots i.on{background:var(--accent);width:22px;border-radius:5px}
+.dots i.done{background:var(--accent-soft)}
 .rain-btn{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--soft);display:grid;place-items:center;cursor:pointer}
 .rain-btn:active{transform:scale(.92)}
 .step{flex:1;display:flex;flex-direction:column;gap:16px}

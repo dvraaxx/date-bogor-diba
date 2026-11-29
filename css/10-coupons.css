@@ -2,11 +2,11 @@
 .coupon{display:grid;gap:4px}
 .coupon-face{position:relative;border-radius:18px;overflow:hidden;background:var(--paper);box-shadow:0 6px 0 var(--shadow);min-height:128px}
 .coupon-in{display:grid;grid-template-columns:62px 1fr;min-height:128px}
-.coupon-side{background:var(--pink);color:#fff;display:grid;place-items:center;font:400 13px/1 var(--mono);writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.1em;border-right:2px dashed rgba(255,255,255,.6)}
+.coupon-side{background:var(--accent);color:#fff;display:grid;place-items:center;font:400 13px/1 var(--mono);writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.1em;border-right:2px dashed rgba(255,255,255,.6)}
 .coupon-body{padding:14px 16px}
-.coupon-body h2{margin:0;font-size:20px;line-height:1.15;font-style:italic;color:var(--plum)}
+.coupon-body h2{margin:0;font-size:20px;line-height:1.15;font-style:italic;color:var(--deep)}
 .coupon-body p{margin:4px 0 6px;color:var(--soft);font-size:15px;line-height:1.4}
-.coupon-body small{font:400 11px var(--mono);color:var(--pink-deep)}
+.coupon-body small{font:400 11px var(--mono);color:var(--accent-deep)}
 .scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .5s}
 .scratch.gone{opacity:0;pointer-events:none}
 .coupon-open{justify-self:end;background:none;border:0;color:var(--soft);font:600 14px var(--body);text-decoration:underline;min-height:44px;padding:0 6px;cursor:pointer}

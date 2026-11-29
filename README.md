@@ -12,7 +12,7 @@ Bukan undangan biasa. Dibuka pakai PIN tanggal jadian, isinya tiket kereta Tegal
 |---|---|
 | <img src="docs/screenshots/0-pin.png" width="240" alt="Halaman PIN"> | **0. Kunci PIN**<br>Pembukanya halaman PIN 4 angka, isinya tanggal jadian. Kalau lupa ada tombol **Need a clue?** yang ngasih 3 petunjuk satu per satu. Salah 3 kali, clue pertama keluar sendiri. |
 | <img src="docs/screenshots/1-tiket.png" width="240" alt="Tiket Kereta Rindu"> | **1. Tiket Kereta Rindu**<br>Ada kereta kecil yang masuk ke tiket. Penumpangnya Diba, kursinya *sebelah aku*. |
-| <img src="docs/screenshots/2-kucing.png" width="240" alt="Stiker kucing"> | **2. "Sayang, mau nggak ngedate sama aku?"**<br>Tombol **Nggak** kabur tiap mau dipencet. Tiap kali dicoba, stiker kucingnya makin sedih: berkaca-kaca, nangis, mohon-mohon, sampai mewek. Setelah 7 kali, tombol Nggak nyerah jadi "Mau deh 🥺". |
+| <img src="docs/screenshots/2-kucing.png" width="240" alt="Stiker kucing"> | **2. "Sayang, mau nggak ngedate sama aku?"**<br>Tombol **Nggak** kabur tiap mau dipencet. Tiap kali dicoba, foto kucing di polaroid-nya ganti makin sedih: berkaca-kaca, nunduk, *PLEASE…*, nangis, ngintip, sampai mewek. Setelah 7 kali, tombol Nggak nyerah jadi "Mau deh 🥺". |
 | <img src="docs/screenshots/3-yeay.png" width="240" alt="Popup perayaan"> | **3. Yeayyy!**<br>Popup perayaan: konfeti, balon, kucingnya seneng, tiketnya muncul dan dicap **DITERIMA**. |
 | <img src="docs/screenshots/4-rencana.png" width="240" alt="Rencana tiga hari"> | **4. Rencana tiga hari**<br>Kartu per hari yang bisa digeser, lengkap sama ikon tiap kegiatan. |
 | <img src="docs/screenshots/5-koper.png" width="240" alt="Game siapin koper"> | **5. Mini game siapin koper**<br>Ada jebakannya: *laptop & tugas*, *gengsi*, sama *ngambek* nggak boleh masuk koper. |
@@ -30,12 +30,12 @@ date-bogor-diba/
 ├── index.html                # kerangka semua langkah + popup perayaan
 ├── style.css                 # pintu masuk, @import semua file di css/
 ├── css/
-│   ├── 01-tokens-base.css    # warna pink, font, dasar
+│   ├── 01-tokens-base.css    # warna natural, font, dasar
 │   ├── 02-layout.css
 │   ├── 03-buttons.css
 │   ├── 04-pin.css            # kotak PIN, keypad, clue
 │   ├── 05-ticket.css         # tiket, sobekan, barcode, cap DITERIMA
-│   ├── 06-ask-sticker.css    # polaroid stiker kucing, tombol kabur
+│   ├── 06-ask-sticker.css    # polaroid foto kucing, tombol kabur
 │   ├── 07-celebrate.css      # popup Yeayyy, balon
 │   ├── 08-plan.css
 │   ├── 09-packing.css
@@ -50,14 +50,14 @@ date-bogor-diba/
 │   ├── steps.js              # pindah langkah
 │   ├── store.js              # jawaban selama halaman dibuka
 │   ├── pin.js                # PIN, clue, cek hash
-│   ├── ask.js                # tombol Nggak + stiker kucing
+│   ├── ask.js                # tombol Nggak + foto kucing
 │   ├── celebrate.js          # popup + konfeti
 │   ├── plan.js · packing.js · coupons.js · pick.js · end.js
 │   ├── fx.js                 # hujan Bogor, toast
 │   └── util.js
 ├── assets/
 │   ├── icons.svg             # semua ikon garis
-│   ├── stickers/             # 6 stiker kucing (harap, sedih, nangis, mohon, mewek, seneng)
+│   ├── stickers/             # 7 foto kucing sedih + 2 kucing gambar (harap, seneng)
 │   ├── img/                  # kereta, favicon, gambar preview WA
 │   └── fonts/                # Dancing Script, Playfair Display, Quicksand, Space Mono (OFL)
 └── docs/screenshots/
@@ -67,9 +67,9 @@ Nggak pakai framework atau build apa pun. HTML, CSS, dan JavaScript biasa.
 
 ## ✏️ Ubah isi
 
-Semua teks ada di [`js/config.js`](js/config.js): `clues`, `waNumber`, `meetAt`, `nope` (kalimat + stiker kucing), `days`, `packing`, `coupons`, `questions`.
+Semua teks ada di [`js/config.js`](js/config.js): `clues`, `waNumber`, `meetAt`, `catStart` + `nope` (kalimat + foto kucing), `days`, `packing`, `coupons`, `questions`.
 
-**Ganti stiker kucing:** taruh gambar sendiri di `assets/stickers/` dengan nama yang sama, misalnya `kucing-nangis.png`, terus ganti ekstensinya di `js/ask.js`.
+**Ganti foto kucing:** taruh gambar baru di `assets/stickers/` (paling bagus persegi), terus tulis nama filenya di `nope` dalam `js/config.js`.
 
 **Ganti PIN:** PIN-nya nggak disimpan polos, tapi sebagai hash SHA-256, jadi tanggal jadiannya nggak kelihatan di kode. Buat bikin hash baru, buka website-nya, buka console browser (F12), terus jalanin:
 

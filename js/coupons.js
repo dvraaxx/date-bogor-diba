@@ -13,13 +13,13 @@ function paintCover(canvas) {
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   const g = c.createLinearGradient(0, 0, r.width, r.height);
-  g.addColorStop(0, '#E7B8C3');
-  g.addColorStop(0.5, '#F3D3DA');
-  g.addColorStop(1, '#DDA6B3');
+  g.addColorStop(0, '#E2D0BC');
+  g.addColorStop(0.5, '#EFE4D6');
+  g.addColorStop(1, '#D8C3AC');
   c.fillStyle = g;
   c.fillRect(0, 0, r.width, r.height);
 
-  c.fillStyle = 'rgba(196,47,65,.18)';
+  c.fillStyle = 'rgba(181,101,91,.2)';
   for (let x = 14; x < r.width; x += 34) {
     for (let y = 14; y < r.height; y += 30) {
       const ox = (Math.floor(y / 30) % 2) * 17;
@@ -32,7 +32,7 @@ function paintCover(canvas) {
       c.fill();
     }
   }
-  c.fillStyle = '#3E1424';
+  c.fillStyle = '#4A3730';
   c.font = '600 20px Fredoka, system-ui, sans-serif';
   c.textAlign = 'center';
   c.textBaseline = 'middle';

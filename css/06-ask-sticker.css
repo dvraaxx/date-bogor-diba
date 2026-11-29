@@ -1,9 +1,9 @@
-.polaroid{position:relative;margin:4px auto 0;width:186px;padding:14px 14px 10px;background:var(--paper);border-radius:10px;box-shadow:0 8px 0 var(--shadow);transform:rotate(-3deg);text-align:center}
-.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:78px;height:24px;transform:translateX(-50%) rotate(4deg);background:repeating-linear-gradient(45deg,rgba(232,83,138,.55) 0 6px,rgba(247,161,192,.55) 6px 12px);border-radius:3px}
-.polaroid img{display:block;width:150px;height:auto;margin:0 auto;filter:drop-shadow(0 4px 0 rgba(124,37,80,.18))}
+.polaroid{position:relative;margin:6px auto 0;width:190px;padding:12px 12px 8px;background:#fff;border-radius:6px;box-shadow:0 8px 0 var(--shadow);transform:rotate(-3deg);text-align:center}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:78px;height:24px;transform:translateX(-50%) rotate(4deg);background:repeating-linear-gradient(45deg,rgba(94,122,95,.45) 0 6px,rgba(234,220,203,.7) 6px 12px);border-radius:3px}
+.polaroid img{display:block;width:166px;height:166px;object-fit:cover;margin:0 auto;border-radius:2px;background:var(--tint)}
 .polaroid img.pop{animation:catpop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes catpop{from{transform:scale(.6) rotate(-10deg)}}
-.polaroid figcaption{font:700 22px/1.2 var(--script);color:var(--plum);margin-top:4px;min-height:27px}
+.polaroid figcaption{font:700 22px/1.2 var(--script);color:var(--head);margin-top:4px;min-height:27px}
 .tries{margin:-6px 0 0;text-align:center;font-weight:700;font-size:14px;color:var(--soft);min-height:22px}
 .ask-card{background:var(--paper);border-radius:var(--radius);box-shadow:0 8px 0 var(--shadow);padding:18px 16px 12px;text-align:center}
 .ask-card h1{font-size:clamp(30px,8.6vw,38px)}
