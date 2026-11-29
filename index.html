@@ -34,11 +34,30 @@
     </button>
   </header>
 
-  <!-- 0. PIN -->
-  <section class="step pin" id="s-pin">
-    <img class="pin-cat" src="assets/stickers/kucing-harap.svg" alt="" width="104" height="109">
-    <h1 tabindex="-1">Halo, sayang</h1>
-    <p class="sub">Masukin PIN dulu yaa. Yang ini cuma kamu yang tahu.</p>
+  <!-- 0. pesan rahasia -->
+  <section class="step letter" id="s-letter">
+    <p class="psst">psst…</p>
+    <h1 tabindex="-1">Ada pesan rahasia buat kamu</h1>
+    <p class="sub">Dikirim dari Bogor, cuma buat satu orang.</p>
+    <div class="env-wrap">
+      <button class="envelope" id="envelope" type="button" aria-label="Buka pesan rahasia">
+        <span class="env-back"></span>
+        <span class="env-paper">Untuk kamu 🤍</span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#hati"/></svg></span>
+      </button>
+      <img class="sticker env-cat" src="assets/stickers/kucing-mawar.jpg" alt="Kucing bawa mawar" width="92" height="92">
+    </div>
+    <button class="btn primary wide" id="openLetter" type="button">Buka pesannya</button>
+    <p class="hint">ketuk amplopnya juga bisa</p>
+  </section>
+
+  <!-- 1. PIN -->
+  <section class="step pin" id="s-pin" hidden>
+    <img class="sticker pin-cat" id="pinCat" src="assets/stickers/kucing-sipit.jpg" alt="Kucing yang lagi curiga" width="92" height="92">
+    <h1 tabindex="-1">Eh, ternyata dikunci</h1>
+    <p class="sub">Pesan ini khusus pacarku, <b>Adiba</b>. Cuma dia yang tahu PIN-nya 🔒</p>
     <div class="pin-boxes" id="pinBoxes" role="status" aria-live="polite" aria-label="0 dari 4 angka">
       <span></span><span></span><span></span><span></span>
     </div>
@@ -55,9 +74,12 @@
     <button class="btn primary wide" id="pinSubmit" type="button">Submit</button>
   </section>
 
-  <!-- 1. tiket -->
+  <!-- 2. tiket -->
   <section class="step" id="s-open" hidden>
-    <h1 tabindex="-1">Diba, ada tiket buat kamu</h1>
+    <div class="ticket-head">
+      <h1 tabindex="-1">Diba, ada tiket buat kamu</h1>
+      <img class="sticker tiket-cat" src="assets/stickers/kucing-pita-senyum.jpg" alt="" width="78" height="78">
+    </div>
     <div id="ticketHome">
       <div class="ticket" id="ticket">
         <div class="tk-top">
@@ -85,7 +107,7 @@
     <button class="btn primary wide" type="button" data-go="s-ask">Buka pertanyaannya</button>
   </section>
 
-  <!-- 2. pertanyaan -->
+  <!-- 3. pertanyaan -->
   <section class="step" id="s-ask" hidden>
     <figure class="polaroid">
       <img id="cat" src="assets/stickers/mohon-pita.jpg" alt="Kucing yang lagi nungguin jawaban" width="166" height="166">
@@ -102,7 +124,7 @@
     </div>
   </section>
 
-  <!-- 3. rencana -->
+  <!-- 4. rencana -->
   <section class="step" id="s-plan" hidden>
     <h1 tabindex="-1">Rencana tiga hari kita</h1>
     <p class="sub">Geser kartunya ke samping.</p>
@@ -115,7 +137,7 @@
     <button class="btn primary wide" type="button" data-go="s-pack">Lanjut, siapin koper</button>
   </section>
 
-  <!-- 4. koper -->
+  <!-- 5. koper -->
   <section class="step" id="s-pack" hidden>
     <h1 tabindex="-1">Yuk, siapin koper kamu</h1>
     <p class="sub">Pilih yang perlu dibawa. Ada yang nyamar, hati-hati.</p>
@@ -132,7 +154,7 @@
     <button class="btn primary wide" type="button" id="packNext" data-go="s-coupon" disabled>Kopernya belum siap</button>
   </section>
 
-  <!-- 5. kupon -->
+  <!-- 6. kupon -->
   <section class="step" id="s-coupon" hidden>
     <h1 tabindex="-1">Aku punya kupon buat kamu</h1>
     <p class="sub">Gosok pakai jari buat lihat isinya. Berlaku selama di Bogor.</p>
@@ -140,7 +162,7 @@
     <button class="btn primary wide" type="button" data-go="s-pick">Lanjut</button>
   </section>
 
-  <!-- 6. pilihan -->
+  <!-- 7. pilihan -->
   <section class="step" id="s-pick" hidden>
     <h1 tabindex="-1">Sekarang giliran kamu milih, sayang</h1>
     <div class="qs" id="qs"></div>
@@ -149,9 +171,9 @@
     <button class="btn primary wide" type="button" data-go="s-end">Selesai</button>
   </section>
 
-  <!-- 7. sampai jumpa -->
+  <!-- 8. sampai jumpa -->
   <section class="step" id="s-end" hidden>
-    <img class="end-cat" src="assets/stickers/kucing-seneng.svg" alt="" width="96" height="101">
+    <img class="sticker end-cat" src="assets/stickers/kucing-kalung.jpg" alt="" width="96" height="96">
     <h1 tabindex="-1">Sampai ketemu di Bogor, sayang</h1>
     <div class="count">
       <div><b id="cd-d">0</b><span>hari</span></div>
@@ -174,7 +196,7 @@
   <canvas class="yay-fx" id="yayFx" aria-hidden="true"></canvas>
   <div class="balloons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="yay-in">
-    <img class="yay-cat" src="assets/stickers/kucing-seneng.svg" alt="" width="96" height="101">
+    <img class="sticker yay-cat" src="assets/stickers/kucing-tulip.jpg" alt="" width="108" height="108">
     <h2 id="yayTitle" tabindex="-1" aria-label="Yeayyy!"><span>Y</span><span>e</span><span>a</span><span>y</span><span>y</span><span>y</span><span>!</span></h2>
     <p>Tiketnya udah dicap, sayang. Kita ke Bogor!</p>
     <div class="yay-ticket" id="ticketSlot"></div>

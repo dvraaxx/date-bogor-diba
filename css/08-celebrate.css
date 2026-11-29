@@ -5,7 +5,7 @@
 @keyframes fadein{from{opacity:0}}
 .yay-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .yay-in{position:relative;z-index:1;max-width:440px;margin:0 auto;min-height:100%;padding:24px 18px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
-.yay-cat{width:92px;height:auto;filter:drop-shadow(0 6px 0 var(--shadow));animation:float 2.4s ease-in-out infinite}
+.yay-cat{width:108px;height:108px;animation:float 2.4s ease-in-out infinite}
 .yay h2{margin:0;font:700 clamp(56px,17vw,76px)/1 var(--script);color:var(--accent);text-shadow:0 4px 0 #fff,0 7px 0 var(--shadow)}
 .yay h2:focus{outline:none}
 .yay h2 span{display:inline-block;animation:hop 1.2s ease-in-out infinite}

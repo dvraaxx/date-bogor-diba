@@ -1,3 +1,5 @@
+.ticket-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.tiket-cat{width:78px;height:78px;flex:none;transform:rotate(8deg);margin-bottom:4px}
 .ticket{position:relative;background:var(--paper);border-radius:var(--radius);box-shadow:0 10px 0 var(--shadow);overflow:hidden}
 .tk-top{background:var(--deep);color:#fff;padding:14px 20px 0;position:relative;height:118px;overflow:hidden;background-image:radial-gradient(circle at 12px 12px,rgba(255,255,255,.08) 3px,transparent 3.5px);background-size:24px 24px}
 .tk-brand{font:700 30px/1 var(--script)}

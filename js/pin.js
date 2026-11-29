@@ -54,6 +54,8 @@ export function initPin() {
 
     if (ok) {
       boxes.classList.add('ok');
+      $('#pinCat').src = 'assets/stickers/kucing-senyum.jpg';
+      $('#pinCat').alt = 'Kucing yang senyum';
       msg.textContent = 'Bener! Ternyata kamu inget 🤍';
       state.unlocked = true;
       setTimeout(() => go('s-open'), 900);

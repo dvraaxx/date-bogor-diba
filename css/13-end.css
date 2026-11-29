@@ -1,4 +1,4 @@
-.end-cat{width:88px;height:auto;align-self:center;filter:drop-shadow(0 6px 0 var(--shadow));margin-bottom:-6px}
+.end-cat{width:96px;height:96px;align-self:center;transform:rotate(-4deg);margin-bottom:2px}
 #s-end h1{text-align:center}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .count div{background:var(--deep);color:#fff;border-radius:16px;padding:12px 4px;text-align:center}

@@ -4,24 +4,25 @@
 
 ![Preview Kereta Rindu](assets/img/og.png)
 
-Bukan undangan biasa. Dibuka pakai PIN tanggal jadian, isinya tiket kereta Tegal → Bogor atas nama Diba. Tiketnya baru berlaku kalau dia jawab satu pertanyaan, dan jawabannya cuma boleh satu 😤
+Bukan undangan biasa. Mulainya dari pesan rahasia yang dikunci PIN tanggal jadian, isinya tiket kereta Tegal → Bogor atas nama Diba. Tiketnya baru berlaku kalau dia jawab satu pertanyaan, dan jawabannya cuma boleh satu 😤
 
 ## ✨ Isinya
 
 | | |
 |---|---|
-| <img src="docs/screenshots/0-pin.png" width="240" alt="Halaman PIN"> | **0. Kunci PIN**<br>Pembukanya halaman PIN 4 angka, isinya tanggal jadian. Kalau lupa ada tombol **Need a clue?** yang ngasih 3 petunjuk satu per satu. Salah 3 kali, clue pertama keluar sendiri. |
-| <img src="docs/screenshots/1-tiket.png" width="240" alt="Tiket Kereta Rindu"> | **1. Tiket Kereta Rindu**<br>Ada kereta kecil yang masuk ke tiket. Penumpangnya Diba, kursinya *sebelah aku*. |
-| <img src="docs/screenshots/2-kucing.png" width="240" alt="Stiker kucing"> | **2. "Sayang, mau nggak ngedate sama aku?"**<br>Tombol **Nggak** kabur tiap mau dipencet. Tiap kali dicoba, foto kucing di polaroid-nya ganti makin sedih: berkaca-kaca, nunduk, *PLEASE…*, nangis, ngintip, sampai mewek. Setelah 7 kali, tombol Nggak nyerah jadi "Mau deh 🥺". |
-| <img src="docs/screenshots/3-yeay.png" width="240" alt="Popup perayaan"> | **3. Yeayyy!**<br>Popup perayaan: konfeti, balon, kucingnya seneng, tiketnya muncul dan dicap **DITERIMA**. |
-| <img src="docs/screenshots/4-rencana.png" width="240" alt="Rencana tiga hari"> | **4. Rencana tiga hari**<br>Kartu per hari yang bisa digeser, lengkap sama ikon tiap kegiatan. |
-| <img src="docs/screenshots/5-koper.png" width="240" alt="Game siapin koper"> | **5. Mini game siapin koper**<br>Ada jebakannya: *laptop & tugas*, *gengsi*, sama *ngambek* nggak boleh masuk koper. |
-| <img src="docs/screenshots/6-kupon.png" width="240" alt="Kupon gosok"> | **6. Kupon gosok**<br>Tiga kupon yang dibuka pakai jari: bebas jajan, porter pribadi, sama fotografer sabar. |
-| <img src="docs/screenshots/7-sampai-ketemu.png" width="240" alt="Hitung mundur"> | **7. Pilihan & hitung mundur**<br>Menu IKEA, gambar mug, jajanan, warna outfit couple, gaya foto, sama satu permintaan. Semua jawabannya bisa langsung dikirim ke WhatsApp. |
+| <img src="docs/screenshots/0-pesan-rahasia.png" width="240" alt="Pesan rahasia"> | **0. Pesan rahasia**<br>Pembukanya amplop bersegel hati, dianter kucing bawa mawar. Ketuk amplopnya, segelnya lepas, tutupnya kebuka, suratnya naik… |
+| <img src="docs/screenshots/1-pin.png" width="240" alt="Halaman PIN"> | **1. Eh, ternyata dikunci**<br>"Pesan ini khusus pacarku, Adiba. Cuma dia yang tahu PIN-nya." PIN 4 angka tanggal jadian, kucingnya ngeliatin curiga. Ada **Need a clue?** yang ngasih 3 petunjuk satu per satu. Kalau bener, kucingnya senyum. |
+| <img src="docs/screenshots/2-tiket.png" width="240" alt="Tiket Kereta Rindu"> | **2. Tiket Kereta Rindu**<br>Ada kereta kecil yang masuk ke tiket. Penumpangnya Diba, kursinya *sebelah aku*. |
+| <img src="docs/screenshots/3-kucing.png" width="240" alt="Foto kucing sedih"> | **3. "Sayang, mau nggak ngedate sama aku?"**<br>Tombol **Nggak** kabur tiap mau dipencet. Tiap kali dicoba, foto kucing di polaroid-nya ganti makin sedih: berkaca-kaca, nunduk, *PLEASE…*, nangis, ngintip, sampai mewek. Setelah 7 kali, tombol Nggak nyerah jadi "Mau deh 🥺". |
+| <img src="docs/screenshots/4-yeay.png" width="240" alt="Popup perayaan"> | **4. Yeayyy!**<br>Popup perayaan: konfeti, balon, kucing bawa buket tulip, tiketnya muncul dan dicap **DITERIMA**. |
+| <img src="docs/screenshots/5-rencana.png" width="240" alt="Rencana tiga hari"> | **5. Rencana tiga hari**<br>Kartu per hari yang bisa digeser, lengkap sama ikon tiap kegiatan. |
+| <img src="docs/screenshots/6-koper.png" width="240" alt="Game siapin koper"> | **6. Mini game siapin koper**<br>Ada jebakannya: *laptop & tugas*, *gengsi*, sama *ngambek* nggak boleh masuk koper. |
+| <img src="docs/screenshots/7-kupon.png" width="240" alt="Kupon gosok"> | **7. Kupon gosok**<br>Tiga kupon yang dibuka pakai jari: bebas jajan, porter pribadi, sama fotografer sabar. |
+| <img src="docs/screenshots/8-sampai-ketemu.png" width="240" alt="Hitung mundur"> | **8. Pilihan & hitung mundur**<br>Menu IKEA, gambar mug, jajanan, warna outfit couple, gaya foto, sama satu permintaan. Semua jawabannya bisa langsung dikirim ke WhatsApp. |
 
 **Bonus:** pencet ikon awan di pojok kanan atas. Bogor kan kota hujan ☔
 
-Tiap link dibuka, semuanya mulai lagi dari PIN.
+Tiap link dibuka, semuanya mulai lagi dari amplop.
 
 ## 🗂️ Struktur
 
@@ -33,22 +34,24 @@ date-bogor-diba/
 │   ├── 01-tokens-base.css    # warna natural, font, dasar
 │   ├── 02-layout.css
 │   ├── 03-buttons.css
-│   ├── 04-pin.css            # kotak PIN, keypad, clue
-│   ├── 05-ticket.css         # tiket, sobekan, barcode, cap DITERIMA
-│   ├── 06-ask-sticker.css    # polaroid foto kucing, tombol kabur
-│   ├── 07-celebrate.css      # popup Yeayyy, balon
-│   ├── 08-plan.css
-│   ├── 09-packing.css
-│   ├── 10-coupons.css
-│   ├── 11-pick.css
-│   ├── 12-end.css
-│   ├── 13-toast-fx.css
-│   └── 14-motion.css         # versi tenang buat yang matiin animasi
+│   ├── 04-letter.css         # stiker foto, amplop pesan rahasia
+│   ├── 05-pin.css            # kotak PIN, keypad, clue
+│   ├── 06-ticket.css         # tiket, sobekan, barcode, cap DITERIMA
+│   ├── 07-ask-sticker.css    # polaroid foto kucing, tombol kabur
+│   ├── 08-celebrate.css      # popup Yeayyy, balon
+│   ├── 09-plan.css
+│   ├── 10-packing.css
+│   ├── 11-coupons.css
+│   ├── 12-pick.css
+│   ├── 13-end.css
+│   ├── 14-toast-fx.css
+│   └── 15-motion.css         # versi tenang buat yang matiin animasi
 ├── js/
 │   ├── config.js             # ⭐ SEMUA ISI ADA DI SINI
 │   ├── main.js               # titik awal
 │   ├── steps.js              # pindah langkah
 │   ├── store.js              # jawaban selama halaman dibuka
+│   ├── letter.js             # amplop pesan rahasia
 │   ├── pin.js                # PIN, clue, cek hash
 │   ├── ask.js                # tombol Nggak + foto kucing
 │   ├── celebrate.js          # popup + konfeti
@@ -57,7 +60,7 @@ date-bogor-diba/
 │   └── util.js
 ├── assets/
 │   ├── icons.svg             # semua ikon garis
-│   ├── stickers/             # 7 foto kucing sedih + 2 kucing gambar (harap, seneng)
+│   ├── stickers/             # 7 foto kucing sedih + 6 kucing seneng (kucing-*.jpg)
 │   ├── img/                  # kereta, favicon, gambar preview WA
 │   └── fonts/                # Dancing Script, Playfair Display, Quicksand, Space Mono (OFL)
 └── docs/screenshots/

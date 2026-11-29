@@ -1,8 +1,9 @@
 .pin{align-items:center;text-align:center;gap:10px;padding-top:4px}
-.pin-cat{width:84px;height:auto;filter:drop-shadow(0 6px 0 var(--shadow));animation:float 3s ease-in-out infinite}
+.pin-cat{width:92px;height:92px;animation:float 3s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px) rotate(-3deg)}}
 .pin h1{font-size:clamp(40px,11vw,52px)}
 .pin .sub{max-width:300px}
+.pin .sub b{color:var(--accent-deep)}
 .pin-boxes{display:flex;gap:12px;justify-content:center;margin-top:6px}
 .pin-boxes span{width:52px;height:56px;border-radius:16px;background:var(--paper);box-shadow:0 5px 0 var(--line);display:grid;place-items:center;transition:background .2s,transform .2s}
 .pin-boxes span.on{background:var(--accent)}

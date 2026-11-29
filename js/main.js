@@ -2,6 +2,7 @@
 import { $ } from './util.js';
 import { state } from './store.js';
 import { initSteps, go } from './steps.js';
+import { initLetter } from './letter.js';
 import { initPin } from './pin.js';
 import { initAsk } from './ask.js';
 import { initCelebration } from './celebrate.js';
@@ -13,6 +14,7 @@ import { initEnd } from './end.js';
 import { rain, toast } from './fx.js';
 
 initSteps();
+initLetter();
 initPin();
 initAsk();
 initCelebration();
@@ -30,5 +32,5 @@ $('#rainBtn').addEventListener('click', () => {
     : 'Bogor kota hujan, jangan lupa bawa payung ya');
 });
 
-// selalu mulai dari PIN
-go('s-pin', { focus: false });
+// selalu mulai dari amplop pesan rahasia
+go('s-letter', { focus: false });
