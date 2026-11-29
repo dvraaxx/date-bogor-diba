@@ -1,0 +1,28 @@
+.yay{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:auto;color:var(--ink);
+  background:radial-gradient(circle at 20% 15%,#FFD0DF 0 18%,transparent 40%),radial-gradient(circle at 85% 30%,#FFC2D6 0 14%,transparent 38%),radial-gradient(circle at 50% 100%,#F7A1C0 0 20%,transparent 55%),#FFE9F0}
+.yay::backdrop{background:rgba(91,26,54,.35)}
+.yay[open]{animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0}}
+.yay-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.yay-in{position:relative;z-index:1;max-width:440px;margin:0 auto;min-height:100%;padding:24px 18px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.yay-cat{width:92px;height:auto;filter:drop-shadow(0 6px 0 var(--shadow));animation:float 2.4s ease-in-out infinite}
+.yay h2{margin:0;font:700 clamp(56px,17vw,76px)/1 var(--script);color:var(--pink);text-shadow:0 4px 0 #fff,0 7px 0 var(--shadow)}
+.yay h2:focus{outline:none}
+.yay h2 span{display:inline-block;animation:hop 1.2s ease-in-out infinite}
+.yay h2 span:nth-child(2){animation-delay:.08s}.yay h2 span:nth-child(3){animation-delay:.16s}.yay h2 span:nth-child(4){animation-delay:.24s}
+.yay h2 span:nth-child(5){animation-delay:.32s}.yay h2 span:nth-child(6){animation-delay:.4s}.yay h2 span:nth-child(7){animation-delay:.48s}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-12px)}}
+.yay-in>p{margin:0;font-weight:700;font-size:17px;color:var(--plum)}
+.yay-ticket{width:100%;margin:8px 0 10px;animation:ticketin .7s cubic-bezier(.2,1.4,.4,1) .2s both}
+@keyframes ticketin{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:rotate(-2deg)}}
+.yay-ticket .ticket{transform:none}
+.balloons{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.balloons i{position:absolute;bottom:-90px;width:44px;height:54px;border-radius:50% 50% 48% 48%;background:var(--pink);opacity:.85;animation:rise 7s linear infinite}
+.balloons i::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:40px;background:rgba(91,26,54,.3)}
+.balloons i:nth-child(1){left:6%;animation-delay:0s}
+.balloons i:nth-child(2){left:24%;background:var(--rose);animation-delay:1.6s;width:36px;height:44px}
+.balloons i:nth-child(3){left:46%;background:#F6B94A;animation-delay:3.1s}
+.balloons i:nth-child(4){left:66%;background:var(--plum);animation-delay:.8s;width:38px;height:46px}
+.balloons i:nth-child(5){left:84%;background:var(--rose);animation-delay:2.4s}
+.balloons i:nth-child(6){left:92%;background:var(--pink);animation-delay:4.2s;width:32px;height:40px}
+@keyframes rise{to{transform:translateY(calc(-100vh - 160px)) translateX(18px) rotate(6deg)}}

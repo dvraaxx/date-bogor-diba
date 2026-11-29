@@ -1,9 +1,11 @@
+.end-cat{width:88px;height:auto;align-self:center;filter:drop-shadow(0 6px 0 var(--shadow));margin-bottom:-6px}
+#s-end h1{text-align:center}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.count div{background:var(--ink);color:var(--paper);border-radius:16px;padding:12px 4px;text-align:center}
-.count b{display:block;font:600 clamp(26px,8vw,34px)/1 var(--display);font-variant-numeric:tabular-nums}
-.count span{font-size:13px;opacity:.85}
+.count div{background:var(--plum);color:#fff;border-radius:16px;padding:12px 4px;text-align:center}
+.count b{display:block;font:700 clamp(26px,8vw,34px)/1 var(--serif);font-variant-numeric:tabular-nums}
+.count span{font-size:13px;opacity:.9}
 .sum{background:var(--paper);border-radius:18px;padding:16px 18px;box-shadow:0 6px 0 var(--shadow)}
-.sum h2{font-size:19px;margin:0 0 8px}
+.sum h2{font:700 28px/1 var(--script);color:var(--pink);margin:0 0 10px}
 .sum dl{margin:0}
 .sum dt{color:var(--soft);font-size:14px;padding-top:8px;border-top:2px dotted var(--line)}
 .sum dt:first-child{border-top:0;padding-top:0}

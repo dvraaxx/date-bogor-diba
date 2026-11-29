@@ -3,27 +3,40 @@
    ========================================================= */
 
 export const CONFIG = {
-  // nomor WA abang, format 62xxxx. Kosongkan kalau mau Diba pilih kontak sendiri
+  // PIN pembuka. Disimpan sebagai hash SHA-256 dari `kereta-rindu:<PIN>`,
+  // jadi tanggal jadiannya nggak kelihatan di kode. Cara ganti ada di README.
+  pinSalt: 'kereta-rindu:',
+  pinHash: 'dbfd909c1e8a8f0ad354bb6c515f6aff309033a78a05e2af7000e03e334d84ae',
+
+  // clue yang keluar satu per satu tiap pencet "Need a clue?"
+  clues: [
+    'Hari waktu kita resmi jadi "kita" 🤍',
+    'Formatnya tanggal + bulan, 4 angka. Contoh: 1402',
+    'Bulannya Agustus, tanggalnya udah mau akhir bulan 🤭',
+  ],
+
+  // nomor WA aku, format 62xxxx. Kosongkan kalau mau Diba pilih kontak sendiri
   waNumber: '6281366931586',
 
   // waktu ketemu, buat hitung mundur
   meetAt: '2026-12-20T14:00:00+07:00',
 
-  // kalimat tiap kali tombol "Nggak" kabur
+  // kalimat + stiker kucing tiap kali tombol "Nggak" dipencet
+  // stiker ada di assets/stickers/kucing-<nama>.svg, bisa diganti gambar sendiri
   nope: [
-    'eh kok nggak?',
-    'yakin? 🥺',
-    'coba pikir lagi deh',
-    'tiketnya udah dibeli lho',
-    'tombolnya kabur tuh',
-    'masa tega sama abang',
-    'udah, pencet yang merah aja',
+    ['kok nggak? 🥺', 'sedih'],
+    ['yakin, sayang?', 'nangis'],
+    ['pliss, pikir lagi', 'mohon'],
+    ['tiketnya udah dibeli lho', 'mewek'],
+    ['tombolnya kabur tuh, hehe', 'sedih'],
+    ['masa tega sama aku', 'nangis'],
+    ['udah, pencet Mau aja', 'mohon'],
   ],
 
   // jadwal: [jam, kegiatan, ikon]. Ikon ada di assets/icons.svg
   days: [
     { day: 'Minggu', date: '20 Des', short: 'Min', title: 'Datang, istirahat, sorenya ke Sentul', items: [
-      ['14.00', 'Abang jemput kamu, terus makan siang', 'mobil'],
+      ['14.00', 'Aku jemput kamu, terus makan siang', 'mobil'],
       ['15.00', 'Check-in, kamu rebahan dulu', 'kasur'],
       ['17.30', 'IKEA Sentul City, makan malam di sana', 'tas'],
       ['19.30', 'Jalan-jalan di AEON Mall', 'toko'],
@@ -41,7 +54,7 @@ export const CONFIG = {
       ['06.30', 'Sarapan dan check-out', 'kopi'],
       ['08.30', 'Naik KRL ke Jatinegara', 'kereta'],
       ['11.08', 'Kereta Tegal Bahari, kita duduk di sisi kiri', 'kereta'],
-      ['15.14', 'Sampai Tegal, abang anter', 'hati'],
+      ['15.14', 'Sampai Tegal, aku anter sampai rumah', 'hati'],
     ]},
   ],
 
@@ -51,18 +64,18 @@ export const CONFIG = {
     { id: 'laptop',  label: 'Laptop & tugas', icon: 'laptop', need: false, note: 'Eh, ini liburan. Tugasnya tinggal dulu' },
     { id: 'jaket',   label: 'Jaket',         icon: 'jaket',   need: true,  note: 'Taman Safari dingin, biar kamu nggak menggigil' },
     { id: 'charger', label: 'Powerbank',     icon: 'charger', need: true,  note: 'Biar bisa foto-foto seharian' },
-    { id: 'gengsi',  label: 'Gengsi',        icon: 'gengsi',  need: false, note: 'Gengsinya tinggal di Tegal, di Bogor manja aja' },
+    { id: 'gengsi',  label: 'Gengsi',        icon: 'gengsi',  need: false, note: 'Gengsinya tinggal di Tegal, di Bogor manja aja sama aku' },
     { id: 'kaos',    label: 'Outfit couple', icon: 'kaos',    need: true,  note: 'Warnanya nanti kamu yang pilih' },
     { id: 'sendal',  label: 'Sendal nyaman', icon: 'sendal',  need: true,  note: 'Kebun Raya luas, kakinya harus bahagia' },
     { id: 'ngambek', label: 'Ngambek',       icon: 'ngambek', need: false, note: 'Yang ini nggak muat di koper, hehe' },
-    { id: 'camilan', label: 'Camilan',       icon: 'camilan', need: true,  note: 'Buat di kereta, jangan lupa bagi abang' },
+    { id: 'camilan', label: 'Camilan',       icon: 'camilan', need: true,  note: 'Buat di kereta, jangan lupa bagi aku' },
   ],
 
   // kupon gosok
   coupons: [
-    { title: 'Bebas jajan',      body: 'Pilih jajan apa aja di Surya Kencana, abang yang bayar.' },
-    { title: 'Porter pribadi',   body: 'Koper kamu abang yang bawain, dari jemput sampai Tegal.' },
-    { title: 'Fotografer sabar', body: 'Foto sampai kamu puas, abang nggak boleh ngeluh.' },
+    { title: 'Bebas jajan',      body: 'Pilih jajan apa aja di Surya Kencana, aku yang bayar.' },
+    { title: 'Porter pribadi',   body: 'Koper kamu aku yang bawain, dari jemput sampai Tegal.' },
+    { title: 'Fotografer sabar', body: 'Foto sampai kamu puas, aku nggak boleh ngeluh.' },
   ],
 
   // pertanyaan pilihan
@@ -71,6 +84,6 @@ export const CONFIG = {
     { id: 'mug',    q: 'Mug kita mau dilukis apa?',      opts: ['Kucing', 'Bunga-bunga', 'Muka kita berdua', 'Nama kita'] },
     { id: 'jajan',  q: 'Jajan wajib di Surya Kencana?',  opts: ['Asinan', 'Martabak', 'Dua-duanya'] },
     { id: 'outfit', q: 'Outfit couple warna apa?',       opts: ['Putih', 'Hitam', 'Krem', 'Pink'] },
-    { id: 'foto',   q: 'Gaya foto andalan nanti?',       opts: ['Candid aja', 'Peace', 'Muka jelek bareng', 'Terserah abang'] },
+    { id: 'foto',   q: 'Gaya foto andalan nanti?',       opts: ['Candid aja', 'Peace', 'Muka jelek bareng', 'Terserah kamu aja'] },
   ],
 };

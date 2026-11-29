@@ -10,7 +10,7 @@ function answers() {
     ['Koper', packed >= need ? 'udah siap' : `${packed} dari ${need} barang`],
     ['Kupon diambil', state.coupons.length ? state.coupons.map((i) => CONFIG.coupons[i].title).join(', ') : 'belum ada'],
   ];
-  CONFIG.questions.forEach((q) => rows.push([q.q, state.picks[q.id] || 'terserah abang']));
+  CONFIG.questions.forEach((q) => rows.push([q.q, state.picks[q.id] || 'terserah kamu']));
   if (state.wish.trim()) rows.push(['Permintaan', state.wish.trim()]);
   return rows;
 }
@@ -22,7 +22,7 @@ function render() {
   $('#wa').href = `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(text)}`;
   $('#copy').onclick = () => {
     navigator.clipboard.writeText(text)
-      .then(() => { $('#copied').textContent = 'Udah disalin, tinggal tempel ke chat abang.'; })
+      .then(() => { $('#copied').textContent = 'Udah disalin, tinggal tempel ke chat aku.'; })
       .catch(() => { $('#copied').textContent = 'Gagal nyalin, kirim lewat tombol WhatsApp aja yaa.'; });
   };
 }

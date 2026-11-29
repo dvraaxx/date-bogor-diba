@@ -1,6 +1,6 @@
 import { $, esc } from './util.js';
 import { CONFIG } from './config.js';
-import { state, save } from './store.js';
+import { state } from './store.js';
 import { toast } from './fx.js';
 
 /* lapisan gosok di atas kupon */
@@ -72,7 +72,7 @@ export function initCoupons() {
     const el = coupons[i];
     el.querySelector('.scratch').classList.add('gone');
     el.querySelector('.coupon-open').hidden = true;
-    if (!state.coupons.includes(i)) { state.coupons.push(i); save(); }
+    if (!state.coupons.includes(i)) { state.coupons.push(i); }
     if (!quiet) toast(state.coupons.length === coupons.length ? 'Semua kupon udah jadi punya kamu 🤍' : `Kupon "${CONFIG.coupons[i].title}" aktif`);
   }
 

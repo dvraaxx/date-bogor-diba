@@ -25,32 +25,6 @@ function animate(particles, draw, ms) {
   running = requestAnimationFrame(frame);
 }
 
-/* hujan hati waktu tiket dicap */
-export function hearts() {
-  const cols = ['#C42F41', '#F49AAA', '#2F6B4C', '#FFF8F3'];
-  const ps = Array.from({ length: 70 }, () => ({
-    x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.6,
-    s: 7 + Math.random() * 9, v: 2 + Math.random() * 3, r: Math.random() * 6,
-    c: cols[Math.floor(Math.random() * cols.length)],
-  }));
-  animate(ps, (p, t) => {
-    p.y += p.v; p.x += Math.sin(t / 400 + p.r) * 0.8;
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(Math.sin(p.r + t / 600) * 0.4);
-    ctx.scale(p.s / 10, p.s / 10);
-    ctx.fillStyle = p.c;
-    ctx.beginPath();
-    ctx.moveTo(0, 3);
-    ctx.bezierCurveTo(0, 0, -5, -2, -5, 1);
-    ctx.bezierCurveTo(-5, 4, 0, 7, 0, 9);
-    ctx.bezierCurveTo(0, 7, 5, 4, 5, 1);
-    ctx.bezierCurveTo(5, -2, 0, 0, 0, 3);
-    ctx.fill();
-    ctx.restore();
-  }, 3200);
-}
-
 /* hujan Bogor, dari tombol awan */
 export function rain() {
   const ps = Array.from({ length: 120 }, () => ({

@@ -2,7 +2,9 @@
 import { $ } from './util.js';
 import { state } from './store.js';
 import { initSteps, go } from './steps.js';
-import { initAsk, stampTicket } from './ask.js';
+import { initPin } from './pin.js';
+import { initAsk } from './ask.js';
+import { initCelebration } from './celebrate.js';
 import { initPlan } from './plan.js';
 import { initPacking } from './packing.js';
 import { initCoupons } from './coupons.js';
@@ -11,7 +13,9 @@ import { initEnd } from './end.js';
 import { rain, toast } from './fx.js';
 
 initSteps();
+initPin();
 initAsk();
+initCelebration();
 initPlan();
 initPacking();
 initCoupons();
@@ -26,5 +30,5 @@ $('#rainBtn').addEventListener('click', () => {
     : 'Bogor kota hujan, jangan lupa bawa payung ya');
 });
 
-if (state.said) stampTicket(false);
-go(state.step || 's-open', { focus: false });
+// selalu mulai dari PIN
+go('s-pin', { focus: false });

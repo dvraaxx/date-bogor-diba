@@ -1,0 +1,21 @@
+.pin{align-items:center;text-align:center;gap:10px;padding-top:4px}
+.pin-cat{width:84px;height:auto;filter:drop-shadow(0 6px 0 var(--shadow));animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px) rotate(-3deg)}}
+.pin h1{font-size:clamp(40px,11vw,52px)}
+.pin .sub{max-width:300px}
+.pin-boxes{display:flex;gap:12px;justify-content:center;margin-top:6px}
+.pin-boxes span{width:52px;height:56px;border-radius:16px;background:var(--paper);box-shadow:0 5px 0 var(--line);display:grid;place-items:center;transition:background .2s,transform .2s}
+.pin-boxes span.on{background:var(--pink)}
+.pin-boxes span.on::after{content:"";width:22px;height:20px;background:#fff;clip-path:path("M11 20C11 20 0 13 0 6A5.5 5.5 0 0 1 11 3.5 5.5 5.5 0 0 1 22 6C22 13 11 20 11 20Z")}
+.pin-boxes.shake{animation:shake .45s ease}
+.pin-boxes.ok span{background:var(--plum)}
+.pin-boxes.ok span:nth-child(2){transition-delay:.05s}.pin-boxes.ok span:nth-child(3){transition-delay:.1s}.pin-boxes.ok span:nth-child(4){transition-delay:.15s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pin-msg{margin:0;min-height:24px;font-weight:700;color:var(--pink-deep)}
+.keypad{display:grid;grid-template-columns:repeat(3,64px);gap:8px 22px;justify-content:center}
+.keypad button{width:64px;height:52px;border:0;border-radius:20px;background:var(--paper);color:var(--plum);font:700 24px var(--body);box-shadow:0 4px 0 var(--line);cursor:pointer;display:grid;place-items:center}
+.keypad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line);background:var(--blush)}
+.clue-btn{background:none;border:0;color:var(--pink-deep);font:700 16px var(--body);text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer;margin-top:2px}
+.clue{margin:-6px 0 0;padding:10px 16px;background:var(--paper);border-radius:16px;border:2px dashed var(--rose);color:var(--plum);font:700 15px/1.4 var(--body);max-width:320px}
+.clue[hidden]{display:none}
+.clue small{display:block;color:var(--soft);font-weight:600;font-size:12px}

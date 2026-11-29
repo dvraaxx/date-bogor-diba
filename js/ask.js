@@ -1,22 +1,18 @@
 import { $, replay } from './util.js';
 import { CONFIG } from './config.js';
-import { state, save } from './store.js';
-import { go } from './steps.js';
-import { hearts } from './fx.js';
+import { state } from './store.js';
+import { openCelebration } from './celebrate.js';
 
-export function stampTicket(animate) {
-  const t = $('#ticket');
-  $('#ticketSlot').appendChild(t);
-  t.classList.add('stamped');
-  const st = $('#stamp');
-  st.hidden = false;
-  if (animate) replay(st, 'pop');
-}
+const sticker = (name) => `assets/stickers/kucing-${name}.svg`;
 
 export function initAsk() {
   const ask = $('#ask'), yes = $('#yes'), no = $('#no');
+  const cat = $('#cat'), say = $('#catSay'), triesEl = $('#tries');
   const max = CONFIG.nope.length;
   let tries = 0, last = 0;
+
+  // stiker kucing dimuat duluan biar gantinya nggak kedip
+  [...new Set(CONFIG.nope.map(([, c]) => c))].forEach((c) => { new Image().src = sticker(c); });
 
   // tombol "Nggak" lompat ke tempat acak, asal nggak nutupin tombol "Mau"
   function dodge(e) {
@@ -28,8 +24,8 @@ export function initAsk() {
     const A = ask.getBoundingClientRect(), N = no.getBoundingClientRect(), Y = yes.getBoundingClientRect();
     let x, y, k = 0;
     do {
-      x = 10 + Math.random() * (A.width - N.width - 20);
-      y = 10 + Math.random() * (A.height - N.height - 20);
+      x = 4 + Math.random() * (A.width - N.width - 8);
+      y = 4 + Math.random() * (A.height - N.height - 8);
       k++;
     } while (k < 40
       && x < Y.right - A.left + 8 && x + N.width > Y.left - A.left - 8
@@ -38,9 +34,16 @@ export function initAsk() {
     no.style.transform = 'none';
     no.style.left = `${x}px`;
     no.style.top = `${y}px`;
-    $('#nope').textContent = CONFIG.nope[tries];
+
+    const [line, mood] = CONFIG.nope[tries];
     tries++;
-    yes.style.setProperty('--grow', Math.min(1 + tries * 0.12, 1.8));
+    cat.src = sticker(mood);
+    cat.alt = `Kucing ${mood}`;
+    replay(cat, 'pop');
+    say.textContent = line;
+    triesEl.textContent = `udah ${tries}x pencet Nggak`;
+    yes.style.setProperty('--grow', Math.min(1 + tries * 0.1, 1.6));
+
     if (tries >= max) {
       no.textContent = 'Mau deh 🥺';
       no.classList.replace('ghost', 'primary');
@@ -54,9 +57,8 @@ export function initAsk() {
 
   function sayYes() {
     state.said = true;
-    save();
-    stampTicket(true);
-    go('s-yay');
-    hearts();
+    cat.src = sticker('seneng');
+    say.textContent = 'yeay!';
+    openCelebration();
   }
 }

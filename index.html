@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#F9DCE2">
+  <meta name="theme-color" content="#FFE3EC">
   <title>Kereta Rindu · Tiket buat Diba</title>
   <meta name="description" content="Kereta Rindu, Tegal ke Bogor, 20–22 Desember.">
 
@@ -18,45 +18,68 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dancing-script-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/quicksand-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
 <main class="stage">
 
-  <header class="topbar">
-    <span class="topbar-side" aria-hidden="true"></span>
+  <header class="topbar" id="topbar" hidden>
+    <span aria-hidden="true"></span>
     <div class="dots" id="dots" aria-hidden="true"></div>
     <button class="rain-btn" id="rainBtn" type="button" aria-label="Bikin hujan Bogor">
       <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#hujan"/></svg>
     </button>
   </header>
 
+  <!-- 0. PIN -->
+  <section class="step pin" id="s-pin">
+    <img class="pin-cat" src="assets/stickers/kucing-harap.svg" alt="" width="104" height="109">
+    <h1 tabindex="-1">Halo, sayang</h1>
+    <p class="sub">Masukin PIN dulu yaa. Yang ini cuma kamu yang tahu.</p>
+    <div class="pin-boxes" id="pinBoxes" role="status" aria-live="polite" aria-label="0 dari 4 angka">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <p class="pin-msg" id="pinMsg" aria-live="polite"></p>
+    <div class="keypad" id="keypad">
+      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+      <span aria-hidden="true"></span><button type="button" data-k="0">0</button>
+      <button type="button" data-k="del" aria-label="Hapus satu angka"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#hapus"/></svg></button>
+    </div>
+    <button class="clue-btn" id="clueBtn" type="button">Need a clue? 🤭</button>
+    <p class="clue" id="clue" aria-live="polite" hidden></p>
+    <button class="btn primary wide" id="pinSubmit" type="button">Submit</button>
+  </section>
+
   <!-- 1. tiket -->
-  <section class="step" id="s-open">
+  <section class="step" id="s-open" hidden>
     <h1 tabindex="-1">Diba, ada tiket buat kamu</h1>
-    <div class="ticket" id="ticket">
-      <div class="tk-top">
-        <div class="tk-brand">Kereta Rindu</div>
-        <div class="tk-no">No. 2012 · Kelas Sayang</div>
-        <img class="train train-in" src="assets/img/train.svg" alt="" width="190" height="70">
-        <div class="rail"></div>
+    <div id="ticketHome">
+      <div class="ticket" id="ticket">
+        <div class="tk-top">
+          <div class="tk-brand">Kereta Rindu</div>
+          <div class="tk-no">No. 2012 · Kelas Sayang</div>
+          <img class="train train-in" src="assets/img/train.svg" alt="" width="190" height="70">
+          <div class="rail"></div>
+        </div>
+        <div class="tk-route">
+          <div><b>Tegal</b><small>berangkat</small></div>
+          <svg viewBox="0 0 54 20" aria-hidden="true"><path d="M2 10h44m-8-7 8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Bogor</b><small>tujuan</small></div>
+        </div>
+        <div class="tk-meta">
+          <div><span>Penumpang</span><b>Diba</b></div>
+          <div><span>Tanggal</span><b>20–22 Des</b></div>
+          <div><span>Kursi</span><b>sebelah aku</b></div>
+        </div>
+        <div class="perf"></div>
+        <div class="stub"><div class="bar"></div><p>tiket spesial<br>cuma ada satu</p></div>
+        <div class="stamp" id="stamp" hidden>DITERIMA<small>20.12.26</small></div>
       </div>
-      <div class="tk-route">
-        <div><b>TEGAL</b><small>berangkat</small></div>
-        <svg viewBox="0 0 54 20" aria-hidden="true"><path d="M2 10h44m-8-7 8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div><b>BOGOR</b><small>tujuan</small></div>
-      </div>
-      <div class="tk-meta">
-        <div><span>Penumpang</span><b>Diba</b></div>
-        <div><span>Tanggal</span><b>20–22 Des</b></div>
-        <div><span>Kursi</span><b>sebelah abang</b></div>
-      </div>
-      <div class="perf"></div>
-      <div class="stub"><div class="bar"></div><p>tiket spesial<br>cuma ada satu</p></div>
-      <div class="stamp" id="stamp" hidden>DITERIMA<small>20.12.26</small></div>
     </div>
     <p class="sub">Tapi tiketnya belum berlaku sebelum kamu jawab satu pertanyaan.</p>
     <button class="btn primary wide" type="button" data-go="s-ask">Buka pertanyaannya</button>
@@ -64,24 +87,22 @@
 
   <!-- 2. pertanyaan -->
   <section class="step" id="s-ask" hidden>
-    <h1 tabindex="-1">Mau nggak ngedate sama abang di Bogor?</h1>
-    <p class="sub">20 sampai 22 Desember. Kota hujan, kita berdua.</p>
-    <div class="ask" id="ask">
-      <button class="btn primary" id="yes" type="button">Mau 🥺</button>
-      <button class="btn ghost" id="no" type="button">Nggak</button>
+    <figure class="polaroid">
+      <img id="cat" src="assets/stickers/kucing-harap.svg" alt="Kucing yang lagi nungguin jawaban" width="150" height="158">
+      <figcaption id="catSay">nungguin jawaban kamu…</figcaption>
+    </figure>
+    <p class="tries" id="tries" aria-live="polite"></p>
+    <div class="ask-card">
+      <h1 tabindex="-1">Sayang, mau nggak ngedate sama aku di Bogor?</h1>
+      <div class="ask" id="ask">
+        <button class="btn primary" id="yes" type="button">Mau 🥺</button>
+        <button class="btn ghost" id="no" type="button">Nggak</button>
+      </div>
+      <p class="dare">coba pencet Nggak kalau berani 😏</p>
     </div>
-    <p class="nope" id="nope" aria-live="polite"></p>
   </section>
 
-  <!-- 3. dicap -->
-  <section class="step" id="s-yay" hidden>
-    <h1 tabindex="-1">Yeayyy, tiketnya udah dicap!</h1>
-    <div id="ticketSlot"></div>
-    <p class="sub">Abang udah siapin rencananya. Intip dulu yuk.</p>
-    <button class="btn primary wide" type="button" data-go="s-plan">Lihat rencana kita</button>
-  </section>
-
-  <!-- 4. rencana -->
+  <!-- 3. rencana -->
   <section class="step" id="s-plan" hidden>
     <h1 tabindex="-1">Rencana tiga hari kita</h1>
     <p class="sub">Geser kartunya ke samping.</p>
@@ -94,9 +115,9 @@
     <button class="btn primary wide" type="button" data-go="s-pack">Lanjut, siapin koper</button>
   </section>
 
-  <!-- 5. koper -->
+  <!-- 4. koper -->
   <section class="step" id="s-pack" hidden>
-    <h1 tabindex="-1">Bantu abang siapin koper kamu</h1>
+    <h1 tabindex="-1">Yuk, siapin koper kamu</h1>
     <p class="sub">Pilih yang perlu dibawa. Ada yang nyamar, hati-hati.</p>
     <div class="koper-row">
       <div class="koper" id="koper" aria-hidden="true"><div class="stickers" id="stickers"></div></div>
@@ -111,41 +132,55 @@
     <button class="btn primary wide" type="button" id="packNext" data-go="s-coupon" disabled>Kopernya belum siap</button>
   </section>
 
-  <!-- 6. kupon -->
+  <!-- 5. kupon -->
   <section class="step" id="s-coupon" hidden>
-    <h1 tabindex="-1">Abang punya kupon buat kamu</h1>
+    <h1 tabindex="-1">Aku punya kupon buat kamu</h1>
     <p class="sub">Gosok pakai jari buat lihat isinya. Berlaku selama di Bogor.</p>
     <div class="coupons" id="coupons"></div>
     <button class="btn primary wide" type="button" data-go="s-pick">Lanjut</button>
   </section>
 
-  <!-- 7. pilihan -->
+  <!-- 6. pilihan -->
   <section class="step" id="s-pick" hidden>
-    <h1 tabindex="-1">Sekarang giliran kamu milih</h1>
+    <h1 tabindex="-1">Sekarang giliran kamu milih, sayang</h1>
     <div class="qs" id="qs"></div>
-    <label class="big" for="wish">Satu permintaan buat abang</label>
+    <label class="big" for="wish">Satu permintaan buat aku</label>
     <textarea id="wish" placeholder="contoh: jangan telat jemput yaa"></textarea>
     <button class="btn primary wide" type="button" data-go="s-end">Selesai</button>
   </section>
 
-  <!-- 8. sampai jumpa -->
+  <!-- 7. sampai jumpa -->
   <section class="step" id="s-end" hidden>
-    <h1 tabindex="-1">Sampai ketemu di Bogor</h1>
+    <img class="end-cat" src="assets/stickers/kucing-seneng.svg" alt="" width="96" height="101">
+    <h1 tabindex="-1">Sampai ketemu di Bogor, sayang</h1>
     <div class="count">
       <div><b id="cd-d">0</b><span>hari</span></div>
       <div><b id="cd-h">0</b><span>jam</span></div>
       <div><b id="cd-m">0</b><span>menit</span></div>
       <div><b id="cd-s">0</b><span>detik</span></div>
     </div>
-    <div class="sum"><h2>Jawaban Diba</h2><dl id="sum"></dl></div>
-    <a class="btn primary wide" id="wa" href="#" target="_blank" rel="noopener">Kirim jawaban ke abang</a>
+    <div class="sum"><h2>Jawaban kamu</h2><dl id="sum"></dl></div>
+    <a class="btn primary wide" id="wa" href="#" target="_blank" rel="noopener">Kirim jawaban ke aku</a>
     <button class="btn ghost wide" id="copy" type="button">Salin jawaban</button>
     <p class="note" id="copied" aria-live="polite"></p>
     <button class="link" type="button" data-go="s-plan">lihat rencananya lagi</button>
   </section>
 
-  <footer>dibuat abang pelan-pelan, buat Diba 🤍</footer>
+  <footer>dibuat pelan-pelan, khusus buat Diba 🤍</footer>
 </main>
+
+<!-- popup perayaan setelah bilang mau -->
+<dialog class="yay" id="yay" aria-labelledby="yayTitle">
+  <canvas class="yay-fx" id="yayFx" aria-hidden="true"></canvas>
+  <div class="balloons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="yay-in">
+    <img class="yay-cat" src="assets/stickers/kucing-seneng.svg" alt="" width="96" height="101">
+    <h2 id="yayTitle" tabindex="-1" aria-label="Yeayyy!"><span>Y</span><span>e</span><span>a</span><span>y</span><span>y</span><span>y</span><span>!</span></h2>
+    <p>Tiketnya udah dicap, sayang. Kita ke Bogor!</p>
+    <div class="yay-ticket" id="ticketSlot"></div>
+    <button class="btn primary wide" id="yayNext" type="button">Lihat rencana kita</button>
+  </div>
+</dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>

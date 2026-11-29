@@ -1,6 +1,6 @@
 import { $, esc } from './util.js';
 import { CONFIG } from './config.js';
-import { state, save } from './store.js';
+import { state } from './store.js';
 
 export function initPick() {
   const qs = $('#qs');
@@ -17,9 +17,9 @@ export function initPick() {
     const r = v && [...document.getElementsByName(q.id)].find((x) => x.value === v);
     if (r) r.checked = true;
   });
-  qs.addEventListener('change', (e) => { state.picks[e.target.name] = e.target.value; save(); });
+  qs.addEventListener('change', (e) => { state.picks[e.target.name] = e.target.value; });
 
   const wish = $('#wish');
   wish.value = state.wish || '';
-  wish.addEventListener('input', () => { state.wish = wish.value; save(); });
+  wish.addEventListener('input', () => { state.wish = wish.value; });
 }

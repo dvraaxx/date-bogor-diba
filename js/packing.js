@@ -1,6 +1,6 @@
 import { $, esc, icon, replay } from './util.js';
 import { CONFIG } from './config.js';
-import { state, save } from './store.js';
+import { state } from './store.js';
 
 export function initPacking() {
   const items = CONFIG.packing;
@@ -49,7 +49,7 @@ export function initPacking() {
       msg.textContent = it.note;
       replay($('#koper'), 'bump');
     }
-    save();
+
     if (render()) {
       msg.className = 'pack-msg good';
       msg.textContent = 'Kopernya udah siap, tinggal berangkat!';
