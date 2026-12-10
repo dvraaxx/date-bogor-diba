@@ -117,6 +117,38 @@ GitHub Pages: **Settings → Pages → Branch `main` / root → Save**.
 
 Link: **https://dvraaxx.github.io/date-bogor-diba/**
 
+## 🐍🪜 Bonus: Ular Tangga LDR
+
+Game ular tangga *truth or dare* buat dimainin berdua pas videocall. Ada di folder [`ular-tangga/`](ular-tangga/).
+
+Link: **https://dvraaxx.github.io/date-bogor-diba/ular-tangga/**
+
+- Satu orang buka link-nya terus **share screen**, kocok dadu gantian.
+- Kotak **T** = Truth, **D** = Dare, **♥** = dua-duanya ikut. Kotak 29 = kartu khusus tanggal jadian.
+- Tangga naik, ular turun, harus pas di 100. Kalau kelebihan, mantul balik.
+- Tiap orang punya 2 kartu **lewati**, dan boleh ganti kartu sekali tiap giliran.
+- Progres kesimpen otomatis di HP, jadi kalau videocall putus bisa dilanjutin.
+
+Mau ganti pertanyaan, posisi ular/tangga, atau hadiah buat yang menang? Semuanya ada di [`ular-tangga/js/config.js`](ular-tangga/js/config.js). Kotak yang ketiban gambar ular/tangga otomatis dikosongin biar papannya nggak ramai.
+
+```
+ular-tangga/
+├─ index.html        layar awal, papan, kartu, menu
+├─ style.css         @import semua file di css/
+├─ og.jpg            gambar preview pas link dikirim
+├─ css/              base, setup, papan, dadu & panel, kartu & dialog, animasi
+└─ js/
+   ├─ config.js      nama, pion, ular & tangga, semua kartu
+   ├─ board.js       gambar papan + ular & tangga (SVG), posisi pion
+   ├─ game.js        jalannya giliran, kartu, menang, menu
+   ├─ dice.js        dadu (acak pakai crypto biar adil)
+   ├─ cards.js       tumpukan kartu, nggak ada yang keluar dobel sebelum habis
+   ├─ setup.js       layar awal & lanjutin game
+   ├─ sound.js       efek suara Web Audio
+   ├─ store.js       simpan progres di localStorage
+   └─ win.js         konfeti
+```
+
 ---
 
 <p align="center">dibuat pelan-pelan, khusus buat Diba 🤍</p>

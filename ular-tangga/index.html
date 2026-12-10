@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
+  <title>Ular Tangga LDR · Truth or Dare berdua</title>
+  <meta name="description" content="Ular tangga truth or dare versi kita berdua. Kocok dadu, jujur-jujuran, sama tantangan lucu. Bogor ⇄ Tegal.">
+  <meta name="theme-color" content="#F5EFE6">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ular Tangga LDR">
+  <meta property="og:title" content="main ular tangga yuk, sayang 🐍🪜">
+  <meta property="og:description" content="Truth or Dare versi kita berdua. Kocok dadu, jujur-jujuran, sama tantangan lucu. Bogor ⇄ Tegal 🤍">
+  <meta property="og:url" content="https://dvraaxx.github.io/date-bogor-diba/ular-tangga/">
+  <meta property="og:image" content="https://dvraaxx.github.io/date-bogor-diba/ular-tangga/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Papan ular tangga truth or dare dengan dua pion kucing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="main ular tangga yuk, sayang 🐍🪜">
+  <meta name="twitter:description" content="Truth or Dare versi kita berdua. Bogor ⇄ Tegal 🤍">
+  <meta name="twitter:image" content="https://dvraaxx.github.io/date-bogor-diba/ular-tangga/og.jpg">
+
+  <link rel="preload" href="../assets/fonts/quicksand-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/dancing-script-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-suara" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-suara-mati" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-ulang" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-orang" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></symbol>
+    <symbol id="i-tanya" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8v.5"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-tutup" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-dadu" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.2"/><circle cx="15.5" cy="15.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  </svg>
+
+  <header class="top">
+    <span class="brand">Ular Tangga <b>LDR</b></span>
+    <div class="top-actions">
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Matikan suara"><svg class="ic" aria-hidden="true"><use href="#i-suara"/></svg></button>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu" hidden><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ LAYAR AWAL ============ -->
+    <section id="setup" class="screen setup">
+      <div class="resume" id="resume" hidden>
+        <p class="resume-title">Ada game yang belum selesai</p>
+        <p class="resume-text" id="resumeText"></p>
+        <button class="btn primary wide" id="resumeBtn" type="button">Lanjutin game tadi</button>
+      </div>
+
+      <p class="eyebrow">Bogor ⇄ Tegal · edisi berdua</p>
+      <h1>Ular Tangga <span>Truth or Dare</span></h1>
+      <p class="sub">Kocok dadu gantian. Mendarat di <b class="t">T</b> jawab jujur, di <b class="d">D</b> lakuin tantangan.</p>
+
+      <div class="duo">
+        <div class="pcard p0">
+          <button class="avatar" id="av0" type="button" aria-label="Ganti pion pemain 1"><img src="../assets/stickers/kucing-kalung.jpg" alt=""></button>
+          <span class="hint">ketuk buat ganti</span>
+          <label class="sr" for="name0">Nama pemain 1</label>
+          <input id="name0" maxlength="14" autocomplete="off" spellcheck="false">
+        </div>
+        <span class="amp" aria-hidden="true">&amp;</span>
+        <div class="pcard p1">
+          <button class="avatar" id="av1" type="button" aria-label="Ganti pion pemain 2"><img src="../assets/stickers/kucing-pita-senyum.jpg" alt=""></button>
+          <span class="hint">ketuk buat ganti</span>
+          <label class="sr" for="name1">Nama pemain 2</label>
+          <input id="name1" maxlength="14" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+
+      <fieldset class="first">
+        <legend>Siapa jalan duluan?</legend>
+        <div class="seg">
+          <label><input type="radio" name="first" value="0"><span id="firstName0">Danish</span></label>
+          <label><input type="radio" name="first" value="1"><span id="firstName1">Diba</span></label>
+          <label><input type="radio" name="first" value="r" checked><span>Undi aja</span></label>
+        </div>
+      </fieldset>
+
+      <button class="btn primary wide big" id="startBtn" type="button">Mulai main</button>
+
+      <details class="howto">
+        <summary>Cara main LDR-an</summary>
+        <ol>
+          <li>Videocall-an dulu. Satu orang buka game ini, terus <b>share screen</b> (bisa di WA, Meet, atau Zoom).</li>
+          <li>Yang pegang HP ngocok dadu buat dua-duanya. Yang lagi giliran cukup bilang "kocok!".</li>
+          <li>Kotak <b class="t">T</b> = Truth, jawab jujur. Kotak <b class="d">D</b> = Dare, lakuin tantangannya. Kotak <b class="b">♥</b> = dua-duanya ikut.</li>
+          <li>Ketemu tangga naik, ketemu ular turun. Harus pas di 100, kalau kelebihan mantul balik.</li>
+          <li>Tiap orang punya 2 kartu <b>lewati</b> kalau ada pertanyaan yang belum mau dijawab. Boleh juga ganti kartu sekali tiap giliran.</li>
+          <li>Yang sampai 100 duluan menang, dan yang kalah wajib nurutin satu permintaan 😌</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- ============ GAME ============ -->
+    <section id="game" class="screen game" hidden>
+      <div class="players">
+        <div class="chip p0" id="chip0">
+          <img alt="">
+          <div class="who"><b class="pname"></b><small class="ppos"></small></div>
+          <span class="passes" title="kartu lewati"></span>
+        </div>
+        <div class="chip p1" id="chip1">
+          <img alt="">
+          <div class="who"><b class="pname"></b><small class="ppos"></small></div>
+          <span class="passes" title="kartu lewati"></span>
+        </div>
+      </div>
+
+      <div class="board-wrap" id="board">
+        <div class="frame">
+          <div class="grid" id="grid"></div>
+          <svg class="paths" id="paths" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+          <div class="pawn p0"><img alt=""></div>
+          <div class="pawn p1"><img alt=""></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="controls">
+          <button class="die" id="die" type="button" aria-label="Dadu"></button>
+          <div class="turn" aria-live="polite">
+            <p class="turn-who" id="turnWho"></p>
+            <p class="turn-note" id="turnNote"></p>
+          </div>
+          <button class="btn primary roll" id="rollBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-dadu"/></svg>Kocok</button>
+        </div>
+        <ul class="legend" aria-label="Keterangan kotak">
+          <li><b class="t">T</b>Truth</li>
+          <li><b class="d">D</b>Dare</li>
+          <li><b class="b">♥</b>Berdua</li>
+          <li><span class="ico">🪜</span>Naik</li>
+          <li><span class="ico">🐍</span>Turun</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ KARTU ============ -->
+  <dialog id="card" class="card-dlg" aria-labelledby="cardType">
+    <div class="card">
+      <div class="card-head">
+        <span class="tile-no" id="cardNo"></span>
+        <div>
+          <p class="card-who" id="cardWho"></p>
+          <h2 id="cardType"></h2>
+        </div>
+      </div>
+      <p class="card-text" id="cardText"></p>
+      <div class="card-actions">
+        <button class="btn primary wide" id="doneBtn" type="button">Udah ✓</button>
+        <div class="row">
+          <button class="btn ghost" id="swapBtn" type="button">Ganti kartu</button>
+          <button class="btn ghost" id="passBtn" type="button">Lewati</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ MENANG ============ -->
+  <dialog id="win" class="card-dlg" aria-labelledby="winTitle">
+    <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+    <div class="card win-card">
+      <div class="crown" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h16l1-10-5 4-4-7-4 7-5-4z"/></svg></div>
+      <img class="win-cat" id="winCat" alt="">
+      <h2 id="winTitle"></h2>
+      <p class="win-prize" id="winPrize"></p>
+      <p class="win-stats" id="winStats"></p>
+      <button class="btn primary wide" id="againBtn" type="button">Main lagi</button>
+      <button class="link" id="newPlayersBtn" type="button">Ganti pemain</button>
+    </div>
+  </dialog>
+
+  <!-- ============ MENU ============ -->
+  <dialog id="menu" class="sheet" aria-label="Menu">
+    <div class="sheet-body">
+      <button class="sheet-item" id="mHow" type="button"><svg class="ic" aria-hidden="true"><use href="#i-tanya"/></svg>Cara main</button>
+      <button class="sheet-item" id="mRestart" type="button">Mulai ulang dari awal</button>
+      <button class="sheet-item" id="mPlayers" type="button"><svg class="ic" aria-hidden="true"><use href="#i-orang"/></svg>Ganti pemain / pion</button>
+      <button class="sheet-item close" id="mClose" type="button"><svg class="ic" aria-hidden="true"><use href="#i-tutup"/></svg>Tutup</button>
+    </div>
+  </dialog>
+
+  <dialog id="how" class="sheet" aria-labelledby="howTitle">
+    <div class="sheet-body how">
+      <h2 id="howTitle">Cara main</h2>
+      <ol>
+        <li>Satu orang buka game ini terus share screen pas videocall.</li>
+        <li>Kocok dadu gantian. Pion jalan sendiri.</li>
+        <li><b class="t">T</b> jawab jujur, <b class="d">D</b> lakuin tantangan, <b class="b">♥</b> dua-duanya ikut.</li>
+        <li>Tangga naik, ular turun. Harus pas di 100.</li>
+        <li>Masing-masing punya 2 kartu lewati, dan boleh ganti kartu sekali tiap giliran.</li>
+        <li>Progres kesimpen otomatis di HP ini. Kalau keluar, tinggal buka lagi terus pilih "Lanjutin".</li>
+      </ol>
+      <button class="btn primary wide" id="howClose" type="button">Oke, ngerti</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

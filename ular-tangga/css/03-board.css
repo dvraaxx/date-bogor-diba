@@ -1,0 +1,55 @@
+/* ---- layar main ---- */
+.game{max-width:620px;margin:0 auto;padding:2px 10px 24px;display:flex;flex-direction:column;align-items:center;gap:10px}
+
+.players{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.chip{display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:18px;padding:6px 10px 6px 6px;box-shadow:0 4px 0 var(--line);border:2px solid transparent;transition:border-color .25s,box-shadow .25s,transform .25s}
+.chip.p0{--ring:var(--deep)} .chip.p1{--ring:var(--accent)}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:3px solid var(--ring);flex:none;background:#fff}
+.chip.active{border-color:var(--ring);box-shadow:0 4px 0 var(--ring);transform:translateY(-2px)}
+.who{display:flex;flex-direction:column;line-height:1.2;flex:1}
+.pname{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppos{color:var(--soft);font-size:13px;font-weight:600}
+.passes{display:flex;gap:3px;flex:none}
+.passes i{width:10px;height:10px;border-radius:50%;border:2px solid var(--line)}
+.passes i.on{background:var(--gold);border-color:var(--gold)}
+
+/* papan: ukurannya ngikut layar biar papan + tombol muat tanpa scroll di HP */
+.board-wrap{width:min(100%,max(300px,calc(100svh - 300px)),620px);aspect-ratio:1;padding:clamp(6px,1.8vw,12px);background:var(--accent-deep);border-radius:clamp(14px,4vw,24px);box-shadow:0 7px 0 #6E3A33,0 18px 34px rgba(62,48,42,.22);container-type:inline-size}
+.frame{position:relative;width:100%;height:100%;border-radius:clamp(8px,2.4vw,14px);overflow:hidden;box-shadow:0 0 0 3px #EADCCB}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr)}
+.cell{position:relative;display:grid;place-items:center}
+.s0{background:#FFFCF7} .s1{background:#EBDDCB} .s2{background:#DCE6D6} .s3{background:#F2DAD2}
+.num{position:absolute;top:.5cqw;left:.75cqw;font:700 1.9cqw/1 var(--body);color:rgba(62,48,42,.5)}
+.badge{width:56%;aspect-ratio:1;margin-top:1.1cqw;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 3.1cqw/1 var(--body);box-shadow:inset 0 -.45cqw 0 rgba(0,0,0,.2),0 .3cqw .6cqw rgba(62,48,42,.18)}
+.badge i{display:none;font-style:normal}
+.bt{background:var(--deep)} .bd{background:var(--accent)} .bb{background:var(--rose)}
+.bb svg{width:56%;fill:#fff}
+.label{margin-top:1.4cqw;font:700 1.55cqw/1 var(--body);letter-spacing:.06em;color:var(--accent-deep);text-align:center}
+.label.fin svg{display:block;width:3.6cqw;margin:0 auto .3cqw;fill:var(--gold)}
+.cell.start{background:#CFDDC9}
+.cell.finish{background:#F2DFB0}
+.anniv{position:absolute;right:.5cqw;bottom:.35cqw;font:700 1.25cqw/1 var(--body);color:var(--accent-deep)}
+.cell.flash::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:flash .9s ease-out}
+
+/* papan besar (laptop / tablet): tulisan TRUTH & DARE lengkap */
+@container (min-width:520px){
+  .badge{font-size:1.4cqw;letter-spacing:.05em}
+  .badge b{display:none}
+  .badge i{display:inline}
+}
+
+.paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.l-rail{stroke:#7A5434;stroke-width:1.15}
+.l-rung{stroke:#B48858;stroke-width:.85}
+.l-shadow{stroke:rgba(62,48,42,.2);stroke-width:1.2}
+
+/* pion kucing */
+.pawn{position:absolute;z-index:3;width:10%;height:10%;left:calc(var(--c,0) * 10%);top:calc(var(--r,9) * 10%);display:grid;place-items:center;pointer-events:none;transition:left .17s ease,top .17s ease,transform .25s ease}
+.pawn.p0{--ring:var(--deep)} .pawn.p1{--ring:var(--accent)}
+.pawn img{position:relative;z-index:1;width:80%;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#fff;border:.75cqw solid var(--ring);box-shadow:0 .6cqw 0 rgba(46,34,29,.35)}
+.pawn.active{z-index:4}
+.pawn.active::before{content:"";position:absolute;width:92%;aspect-ratio:1;border-radius:50%;border:.55cqw solid var(--ring);animation:ring 1.6s ease-out infinite}
+.pawn.share.p0{transform:translate(-22%,-14%) scale(.84)}
+.pawn.share.p1{transform:translate(22%,14%) scale(.84)}
+.pawn.slide{transition:left .95s cubic-bezier(.45,0,.25,1),top .95s cubic-bezier(.45,0,.25,1),transform .25s}
+.pawn.hop img{animation:hop .2s ease-out}

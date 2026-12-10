@@ -1,0 +1,19 @@
+@keyframes hop{50%{transform:translateY(-24%) scale(1.07)}}
+@keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+@keyframes shake{0%{transform:rotate(-9deg) translateY(-2px)}50%{transform:rotate(9deg) translateY(1px)}100%{transform:rotate(-9deg) translateY(-2px)}}
+@keyframes land{0%{transform:scale(1.18)}60%{transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateY(75deg) scale(.92)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+
+.die.rolling{animation:shake .14s linear infinite}
+.die.landed{animation:land .35s ease-out}
+.card.flip{animation:flip .45s cubic-bezier(.2,.8,.3,1.15)}
+dialog.sheet[open] .sheet-body{animation:rise .28s cubic-bezier(.2,.8,.3,1)}
+#win[open] .win-card{animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+.screen:not([hidden]){animation:rise .35s ease-out}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
