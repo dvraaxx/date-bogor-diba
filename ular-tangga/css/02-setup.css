@@ -31,3 +31,17 @@
 .howto{background:var(--paper);border-radius:20px;padding:4px 16px;box-shadow:0 5px 0 var(--line);text-align:left}
 .howto summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--head);list-style-position:inside}
 .howto ol,.how ol{margin:0 0 14px;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--ink);font-size:15px}
+
+/* pilihan mode & "kamu yang mana" */
+.seg.two{grid-template-columns:1fr 1fr;border-radius:22px}
+.seg.two span{white-space:normal;line-height:1.2;border-radius:18px;padding:11px 8px}
+.mode-note{margin:10px 6px 0;font-size:14px;line-height:1.45;color:var(--soft);text-wrap:pretty}
+
+/* layar "kamu diajak main" */
+.join{padding-top:24px;gap:18px}
+.join-cats{display:flex;justify-content:center;margin-bottom:-4px}
+.join-cats img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:5px solid var(--deep);box-shadow:0 5px 0 var(--shadow);background:#fff}
+.join-cats img+img{border-color:var(--accent);margin-left:-18px;transform:rotate(6deg)}
+.join-cats img:first-child{transform:rotate(-6deg)}
+.code{font:700 17px/1 ui-monospace,"Space Mono",monospace;letter-spacing:.12em;background:var(--paper);color:var(--ink);padding:4px 9px;border-radius:8px;box-shadow:0 2px 0 var(--line)}
+.join-err{margin:0;padding:12px 14px;border-radius:14px;background:#F6E1DC;color:var(--accent-deep);font-weight:600;font-size:15px}

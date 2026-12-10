@@ -5,6 +5,8 @@
 @keyframes land{0%{transform:scale(1.18)}60%{transform:scale(.94)}100%{transform:scale(1)}}
 @keyframes flip{from{opacity:0;transform:perspective(900px) rotateY(75deg) scale(.92)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes breathe{50%{opacity:.6}}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 
 .die.rolling{animation:shake .14s linear infinite}

@@ -123,11 +123,14 @@ Game ular tangga *truth or dare* buat dimainin berdua pas videocall. Ada di fold
 
 Link: **https://dvraaxx.github.io/date-bogor-diba/ular-tangga/**
 
-- Satu orang buka link-nya terus **share screen**, kocok dadu gantian.
+- **Mode 1 HP:** satu orang buka link-nya terus **share screen** pas videocall, kocok dadu gantian.
+- **Mode online:** satu orang pilih *Online · HP masing²* terus **Bikin room**, kirim link-nya lewat WA. Yang satunya buka link itu, dan kalian main dari HP sendiri-sendiri. Papan, dadu, sama kartunya sinkron, dan tombol kocok cuma aktif di HP yang lagi giliran.
 - Kotak **T** = Truth, **D** = Dare, **♥** = dua-duanya ikut. Kotak 29 = kartu khusus tanggal jadian.
 - Tangga naik, ular turun, harus pas di 100. Kalau kelebihan, mantul balik.
 - Tiap orang punya 2 kartu **lewati**, dan boleh ganti kartu sekali tiap giliran.
-- Progres kesimpen otomatis di HP, jadi kalau videocall putus bisa dilanjutin.
+- Progres kesimpen otomatis di HP, jadi kalau videocall putus bisa dilanjutin. Di mode online, buka lagi link room-nya, nanti nyambung sendiri.
+
+Mode online pakai server MQTT publik yang gratis (`broker.emqx.io`, cadangannya `broker.hivemq.com`), jadi nggak perlu daftar apa-apa. Yang dikirim cuma posisi pion, giliran, sama nomor kartu. Jawaban truth/dare tetap diomongin langsung di telpon. Library-nya [MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT) ada di `ular-tangga/vendor/`, dan baru dimuat kalau pilih mode online.
 
 Mau ganti pertanyaan, posisi ular/tangga, atau hadiah buat yang menang? Semuanya ada di [`ular-tangga/js/config.js`](ular-tangga/js/config.js). Kotak yang ketiban gambar ular/tangga otomatis dikosongin biar papannya nggak ramai.
 
@@ -136,6 +139,7 @@ ular-tangga/
 ├─ index.html        layar awal, papan, kartu, menu
 ├─ style.css         @import semua file di css/
 ├─ og.jpg            gambar preview pas link dikirim
+├─ vendor/           MQTT.js buat mode online
 ├─ css/              base, setup, papan, dadu & panel, kartu & dialog, animasi
 └─ js/
    ├─ config.js      nama, pion, ular & tangga, semua kartu
@@ -143,7 +147,8 @@ ular-tangga/
    ├─ game.js        jalannya giliran, kartu, menang, menu
    ├─ dice.js        dadu (acak pakai crypto biar adil)
    ├─ cards.js       tumpukan kartu, nggak ada yang keluar dobel sebelum habis
-   ├─ setup.js       layar awal & lanjutin game
+   ├─ online.js      room online: konek server, kirim/terima state, status online
+   ├─ setup.js       layar awal, layar "diajak main", lanjutin game
    ├─ sound.js       efek suara Web Audio
    ├─ store.js       simpan progres di localStorage
    └─ win.js         konfeti

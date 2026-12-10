@@ -19,8 +19,11 @@
 
 /* laptop / tablet landscape: papan di kiri, panel di kanan */
 @media (min-width:900px) and (min-height:540px){
-  .game{max-width:1120px;display:grid;grid-template-columns:auto minmax(300px,360px);grid-template-rows:auto 1fr;grid-template-areas:"board players" "board panel";align-items:start;align-content:start;justify-content:center;gap:16px 28px;padding-top:8px}
-  .board-wrap{grid-area:board;width:min(calc(100svh - 100px),720px)}
+  .game{max-width:1120px;display:grid;grid-template-columns:auto minmax(300px,360px);grid-template-rows:auto auto auto 1fr;grid-template-areas:"board invite" "board net" "board players" "board panel";align-items:start;align-content:start;justify-content:center;gap:0 28px;padding-top:8px}
+  .invite{grid-area:invite;margin-bottom:14px}
+  .net{grid-area:net;justify-self:start;margin-bottom:12px}
+  .players{margin-bottom:14px}
+  .game .board-wrap,.game.online .board-wrap,.game.inviting .board-wrap{grid-area:board;width:min(calc(100svh - 100px),720px)}
   .players{grid-area:players;grid-template-columns:1fr;gap:10px}
   .chip{padding:8px 14px 8px 8px}
   .chip img{width:52px;height:52px}

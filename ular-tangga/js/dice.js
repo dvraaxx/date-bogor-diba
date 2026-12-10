@@ -10,8 +10,7 @@ export function drawDie(el, v) {
   el.innerHTML = Array.from({ length: 9 }, (_, i) => `<span${PIPS[v].includes(i) ? ' class="on"' : ''}></span>`).join('');
 }
 
-export async function rollDie(el) {
-  const final = rand(6) + 1;
+export async function rollDie(el, final = rand(6) + 1) {
   el.classList.add('rolling');
   const spins = reduceMotion() ? 2 : 9;
   let prev = +el.dataset.v || 1;

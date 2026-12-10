@@ -3,6 +3,7 @@
 const KEY = 'ulartanggaLDR.game';
 const PLAYERS = 'ulartanggaLDR.players';
 const SOUND = 'ulartanggaLDR.sound';
+const ROOM = 'ulartanggaLDR.room';
 
 function get(key) {
   try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
@@ -23,3 +24,11 @@ export const savePlayers = (p) => set(PLAYERS, p);
 
 export const loadSound = () => get(SOUND) !== false;
 export const saveSound = (on) => set(SOUND, on);
+
+/* room online terakhir di HP ini: { room, b, slot } */
+export const loadRoom = () => {
+  const r = get(ROOM);
+  return r && typeof r.room === 'string' && (r.slot === 0 || r.slot === 1) ? r : null;
+};
+export const saveRoom = (r) => set(ROOM, r);
+export const clearRoom = () => { try { localStorage.removeItem(ROOM); } catch (e) { /* abaikan */ } };
