@@ -156,4 +156,45 @@ ular-tangga/
 
 ---
 
+## 📸 Bonus: Photobooth LDR
+
+Photobooth online buat berdua. Latar kamera kalian dihapus otomatis, terus kalian ditaruh di satu ruangan virtual yang sama.
+
+Link: **https://dvraaxx.github.io/date-bogor-diba/photobooth/**
+
+- Isi nama, **Nyalain kamera**, terus **Ajak pasangan** buat kirim link room lewat WA. Pasangan tinggal buka link itu dari HP atau laptopnya.
+- Ada 5 latar: Kamar hangat, Kafe sore, Senja pantai, Malam di Bogor, dan Studio krem. Semuanya digambar pakai kode, nggak pakai foto.
+- **Tunjuk pakai telunjuk** ke arah pasangan buat ngirim petir ⚡. Kalau kena badan, ada percikan dan dihitung.
+- **Monyongin bibir** buat ngirim love 💋. Mata kamu jadi love, dan pipi pasangan merah pas love-nya nyampe.
+- Di menu **Atur** bisa ngatur terang, kontras, hangat, zoom, geser, cermin, siapa di depan, halus tepi, sama bersihin latar. Ada juga preset dan tombol **Rapiin otomatis** buat nyamain besar kepala dan tinggi mata.
+- **Foto** atau **Strip 4**: hitung mundurnya jalan bareng di dua HP, terus hasilnya keluar berbingkai nama, tanggal, dan bisa diunduh atau dibagikan.
+
+Video nyambung langsung HP ke HP (WebRTC). Server MQTT publik cuma dipakai buat "kenalan" di awal. Telponannya tetap lewat WA, di sini cuma video tanpa suara.
+
+Kalau sering gagal nyambung (biasanya kalau dua-duanya pakai data seluler), tambahin server TURN di `ICE_SERVERS` dalam [`photobooth/js/config.js`](photobooth/js/config.js).
+
+AI kameranya pakai [MediaPipe Tasks Vision](https://ai.google.dev/edge/mediapipe) (Apache 2.0): selfie segmenter, hand landmarker, dan face landmarker. Semuanya disimpan di `photobooth/vendor/`, sekitar 25 MB, dan cuma di-download sekali sama browser.
+
+```
+photobooth/
+├─ index.html        layar awal, panggung, panel atur, hasil foto
+├─ style.css         pakai gaya dasar ular tangga + css/booth.css
+├─ og.jpg            gambar preview pas link dikirim
+├─ vendor/           MediaPipe (wasm + model)
+└─ js/
+   ├─ config.js      server, resolusi, pengaturan awal, preset
+   ├─ vision.js      hapus latar, deteksi tangan & wajah
+   ├─ camera.js      kamera sendiri → video [kamera | mask] buat dikirim
+   ├─ net.js         room, sinyal lewat MQTT, WebRTC HP ke HP
+   ├─ people.js      potongan badan, gerakan, posisi di panggung
+   ├─ scene.js       susun latar + orang + efek
+   ├─ effects.js     petir, love, percikan, pipi merah
+   ├─ backgrounds.js 5 latar yang digambar pakai kode
+   ├─ capture.js     hitung mundur, foto, photo strip
+   ├─ ui.js          panel atur & pilihan latar
+   └─ main.js        nyambungin semuanya
+```
+
+---
+
 <p align="center">dibuat pelan-pelan, khusus buat Diba 🤍</p>

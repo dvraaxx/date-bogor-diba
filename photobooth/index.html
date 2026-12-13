@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Photobooth LDR · foto berdua beda kota</title>
+  <meta name="description" content="Photobooth online buat berdua. Latar kamu & pasangan dihapus, terus kalian foto di ruangan yang sama. Ada efek petir dari jari & love dari bibir.">
+  <meta name="theme-color" content="#F5EFE6">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Photobooth LDR">
+  <meta property="og:title" content="photobooth bareng yuk 📸💞">
+  <meta property="og:description" content="Beda kota tapi satu foto. Latar dihapus otomatis, ada petir dari jari ⚡ sama love dari bibir 💋">
+  <meta property="og:url" content="https://dvraaxx.github.io/date-bogor-diba/photobooth/">
+  <meta property="og:image" content="https://dvraaxx.github.io/date-bogor-diba/photobooth/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dvraaxx.github.io/date-bogor-diba/photobooth/og.jpg">
+
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <span class="brand">Photobooth <b>LDR</b></span>
+    <span class="status" id="status" data-s="solo" aria-live="polite"></span>
+  </header>
+
+  <main>
+    <!-- ============ AWAL ============ -->
+    <section id="start" class="screen start">
+      <div class="join-note" id="joinNote" hidden>
+        <b>Kamu diajak photobooth bareng 📸</b>
+        <span>Room <code id="joinCode"></code></span>
+      </div>
+      <p class="eyebrow">Bogor ⇄ Tegal · edisi berdua</p>
+      <h1>Photobooth <span>beda kota, satu foto</span></h1>
+      <p class="sub">Latar kamera kalian dihapus otomatis, terus kalian berdua ditaruh di ruangan yang sama. Tunjuk pakai telunjuk buat ngirim <b>petir ⚡</b>, monyongin bibir buat ngirim <b>love 💋</b>.</p>
+
+      <label class="name">
+        <span>Nama kamu</span>
+        <input id="nameInput" maxlength="16" autocomplete="off" spellcheck="false" placeholder="misal: Diba">
+      </label>
+      <button class="btn primary wide big" id="startBtn" type="button">Nyalain kamera</button>
+      <p class="load" id="loadMsg" aria-live="polite"></p>
+
+      <details class="howto">
+        <summary>Cara main</summary>
+        <ol>
+          <li>Isi nama, terus nyalain kamera. Pertama kali buka, browser bakal download AI kamera sekitar 25 MB (cuma sekali).</li>
+          <li>Ketuk <b>Ajak pasangan</b>, kirim link-nya lewat WA. Pasangan buka link itu dari HP atau laptopnya.</li>
+          <li>Begitu nyambung, kalian muncul berdua di satu ruangan. Pilih latar, atur terang & posisi biar pas.</li>
+          <li>Ketuk <b>Foto</b> atau <b>Strip 4</b>. Hitung mundurnya jalan di dua HP sekaligus, jadi pose bareng.</li>
+          <li>Telponannya tetap lewat WA ya. Di sini cuma video tanpa suara.</li>
+        </ol>
+        <p class="privacy">Video kalian nyambung langsung HP ke HP dan nggak disimpan di server mana pun. Foto cuma kesimpen kalau kamu unduh.</p>
+      </details>
+    </section>
+
+    <!-- ============ BOOTH ============ -->
+    <section id="booth" class="screen booth" hidden>
+      <div class="stage-col">
+        <div class="invite" id="invite" hidden>
+          <p><b>Ajak pasangan masuk</b> · room <code id="roomCode"></code></p>
+          <div class="row">
+            <button class="btn primary" id="waBtn" type="button">Kirim lewat WA</button>
+            <button class="btn ghost" id="copyBtn" type="button">Salin link</button>
+            <button class="x" id="closeInvite" type="button" aria-label="Tutup">×</button>
+          </div>
+        </div>
+        <div class="stage-wrap">
+          <canvas id="stage" aria-label="Tampilan photobooth"></canvas>
+          <div class="hud" id="hud"></div>
+          <div class="countdown" id="countdown" hidden><b></b><span id="shotLabel"></span></div>
+          <div class="flash" id="flash"></div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="toolbar">
+          <button class="btn primary shoot" id="shootOne" type="button">📸 Foto</button>
+          <button class="btn primary alt shoot" id="shootStrip" type="button">🎞️ Strip 4</button>
+        </div>
+        <div class="toolbar small">
+          <button class="chip" id="inviteBtn" type="button">💌 Ajak pasangan</button>
+          <button class="chip" id="fxBtn" type="button" aria-pressed="true">⚡ Efek</button>
+          <button class="chip" id="swapBtn" type="button" hidden>⇄ Tukar posisi</button>
+          <button class="chip" id="adjustBtn" type="button" aria-expanded="false">🎚️ Atur</button>
+        </div>
+
+        <div class="bgs" id="bgs" aria-label="Pilih latar"></div>
+
+        <div class="adjust" id="adjust" hidden>
+          <div class="tabs" id="tabs" role="tablist">
+            <button type="button" data-tab="me" role="tab" aria-selected="true">Kamu</button>
+            <button type="button" data-tab="partner" role="tab" aria-selected="false" hidden>Pasangan</button>
+          </div>
+          <div class="presets" id="presets">
+            <button type="button" data-preset="netral">Netral</button>
+            <button type="button" data-preset="senja">Senja hangat</button>
+            <button type="button" data-preset="cerah">Studio cerah</button>
+            <button type="button" data-preset="adem">Adem</button>
+          </div>
+          <div class="sliders" id="sliders"></div>
+          <p class="pucker" id="puckerLive"></p>
+          <div class="toggles">
+            <label><input type="checkbox" id="mirrorT"> Cermin</label>
+            <label id="frontRow"><input type="checkbox" id="frontT"> Di depan</label>
+            <label><input type="checkbox" id="lightT"> Cahaya ruangan</label>
+          </div>
+          <div class="row">
+            <button class="btn ghost" id="autoBtn" type="button">✨ Rapiin otomatis</button>
+            <button class="btn ghost" id="resetBtn" type="button">Reset</button>
+          </div>
+        </div>
+        <p class="hint">Tunjuk pakai telunjuk ke arah pasangan ⚡ · Monyongin bibir buat kirim love 💋</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="result" class="result" aria-label="Hasil foto">
+    <div class="result-body">
+      <img id="resultImg" alt="Hasil foto photobooth">
+      <div class="row">
+        <a class="btn primary" id="downloadBtn" download>Unduh</a>
+        <button class="btn ghost" id="shareBtn" type="button" hidden>Bagikan</button>
+        <button class="btn ghost" id="closeResult" type="button">Foto lagi</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
