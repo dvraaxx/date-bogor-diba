@@ -1,61 +1,79 @@
-/* Warna & font sama kayak website utamanya (linen, kopi, terakota, sage) */
-@font-face{font-family:"Dancing Script";font-weight:700;font-display:swap;src:url("../../assets/fonts/dancing-script-latin-700-normal.woff2") format("woff2")}
-@font-face{font-family:"Playfair Display";font-weight:700;font-display:swap;src:url("../../assets/fonts/playfair-display-latin-700-normal.woff2") format("woff2")}
-@font-face{font-family:"Playfair Display";font-weight:700;font-style:italic;font-display:swap;src:url("../../assets/fonts/playfair-display-latin-700-italic.woff2") format("woff2")}
-@font-face{font-family:Quicksand;font-weight:500;font-display:swap;src:url("../../assets/fonts/quicksand-latin-500-normal.woff2") format("woff2")}
-@font-face{font-family:Quicksand;font-weight:600;font-display:swap;src:url("../../assets/fonts/quicksand-latin-600-normal.woff2") format("woff2")}
-@font-face{font-family:Quicksand;font-weight:700;font-display:swap;src:url("../../assets/fonts/quicksand-latin-700-normal.woff2") format("woff2")}
+/* Tema "dua sinyal": malam indigo, Danish = sinyal cyan, Diba = sinyal magenta, berdua = emas.
+   Chakra Petch buat judul & angka, Plus Jakarta Sans buat teks. */
+@font-face{font-family:"Chakra Petch";font-weight:500;font-display:swap;src:url("../../assets/fonts/chakra-petch-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url("../../assets/fonts/chakra-petch-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:500;font-display:swap;src:url("../../assets/fonts/plus-jakarta-sans-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:swap;src:url("../../assets/fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url("../../assets/fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url("../../assets/fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2")}
 
 :root{
-  color-scheme:light;
-  --bg:#F5EFE6; --ink:#3E302A; --soft:#7B6A5F; --paper:#FFFCF7; --head:#4A3730;
-  --accent:#B5655B; --accent-deep:#8C4A42; --accent-soft:#D9A59A; --tint:#F2E6DA;
-  --deep:#5E7A5F; --deep-dark:#435A45;
-  --rose:#C98577; --rose-dark:#A8665A;
-  --gold:#C49A45;
-  --line:#E6D8C8; --shadow:#E2D2C0;
-  --script:"Dancing Script",cursive;
-  --serif:"Playfair Display",Georgia,serif;
-  --body:Quicksand,system-ui,sans-serif;
+  color-scheme:dark;
+  --void:#15113A;          /* langit malam */
+  --abyss:#0F0C2B;         /* isi papan, lebih gelap */
+  --raise:#1D1850;         /* panel padat */
+  --glass:rgba(255,255,255,.055);
+  --glass-2:rgba(255,255,255,.09);
+  --edge:rgba(170,178,255,.17);
+  --ink:#EEF0FF; --soft:#A7ABD9; --dim:#6E72A8;
+  --cyan:#3EE6E0; --cyan-deep:#1BA7B4;
+  --magenta:#FF4FA3; --magenta-deep:#C42A79;
+  --gold:#FFC857; --violet:#8B6CFF;
+  --on:#120E30;            /* teks gelap di atas warna neon */
+  --display:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;
+  --body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --glow-c:0 0 18px rgba(62,230,224,.35);
+  --glow-m:0 0 18px rgba(255,79,163,.35);
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background:var(--void)}
 body{
   margin:0;min-height:100svh;color:var(--ink);font:500 16px/1.55 var(--body);overflow-x:clip;
   -webkit-tap-highlight-color:transparent;
-  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='130'%3E%3Cg fill='none' stroke='%237B6A5F' stroke-opacity='.12' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 12v9M76 98v9'/%3E%3Cpath d='M54 18c-3 5-5 8-5 11a5 5 0 0 0 10 0c0-3-2-6-5-11z'/%3E%3Cpath d='M20 92c0-8 6-14 16-14 0 9-6 14-16 14zM20 92l9-8'/%3E%3Cpath d='M92 40c-7 0-12-5-12-13 8 0 12 5 12 13zM92 40l-7-7'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* langit: dua cahaya (Bogor & Tegal) + kisi tipis, nempel di layar biar nggak ikut ke-scroll */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vmax 45vmax at 0% 0%,rgba(62,230,224,.16),transparent 60%),
+    radial-gradient(60vmax 45vmax at 100% 100%,rgba(255,79,163,.15),transparent 60%),
+    linear-gradient(rgba(150,160,255,.045) 1px,transparent 1px) 0 0/34px 34px,
+    linear-gradient(90deg,rgba(150,160,255,.045) 1px,transparent 1px) 0 0/34px 34px,
+    var(--void);
 }
 button,input{font:inherit;color:inherit}
+::selection{background:var(--magenta);color:var(--on)}
 .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---- header ---- */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1120px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px 6px}
-.brand{font:700 25px/1 var(--script);color:var(--head);display:flex;align-items:center;gap:8px}
-.brand b{font:700 11px/1 var(--body);letter-spacing:.12em;background:var(--accent);color:#fff;border-radius:999px;padding:5px 8px 4px}
+.brand{font:700 21px/1 var(--display);letter-spacing:.01em;color:var(--ink);display:flex;align-items:center;gap:9px}
+.brand b{font:700 11px/1 var(--display);letter-spacing:.08em;color:var(--on);background:linear-gradient(90deg,var(--cyan),var(--magenta));border-radius:6px;padding:5px 7px 4px}
 .top-actions{display:flex;gap:8px}
-.icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);box-shadow:0 3px 0 var(--line);display:grid;place-items:center;cursor:pointer;color:var(--head);transition:transform .15s}
-.icon-btn:active{transform:translateY(2px)}
-.icon-btn[aria-pressed="false"]{color:var(--soft)}
+.icon-btn{width:44px;height:44px;border-radius:14px;border:1px solid var(--edge);background:var(--glass);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:transform .15s,border-color .2s,color .2s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn[aria-pressed="false"]{color:var(--dim)}
 
 /* ---- tombol ---- */
-.btn{font:700 18px/1.15 var(--body);border:0;border-radius:999px;padding:14px 24px;min-height:52px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;transition:transform .15s,background .2s,box-shadow .15s}
-.btn:active{transform:translateY(3px)}
-.btn:focus-visible,.icon-btn:focus-visible,.avatar:focus-visible,.die:focus-visible,.sheet-item:focus-visible,.seg input:focus-visible+span,summary:focus-visible,input:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
-.primary{background:var(--accent);color:#fff;box-shadow:0 6px 0 var(--accent-deep)}
-.primary:active{box-shadow:0 3px 0 var(--accent-deep)}
-.primary:disabled{background:#D6BDB6;box-shadow:0 6px 0 #C4A69E;cursor:not-allowed;transform:none}
-.ghost{background:var(--tint);color:var(--ink);box-shadow:0 4px 0 var(--line)}
-.ghost:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn{font:700 18px/1.15 var(--body);border:0;border-radius:16px;padding:14px 24px;min-height:52px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;transition:transform .15s,background .2s,box-shadow .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.icon-btn:focus-visible,.avatar:focus-visible,.die:focus-visible,.sheet-item:focus-visible,.seg input:focus-visible+span,summary:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.primary{background:var(--magenta);color:var(--on);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 8px 26px -8px rgba(255,79,163,.7)}
+.primary:disabled{background:#3A3470;color:var(--dim);box-shadow:none;cursor:not-allowed;transform:none}
+.ghost{background:var(--glass);color:var(--ink);box-shadow:0 0 0 1px var(--edge) inset}
+.ghost:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .wide{width:100%}
 .big{min-height:60px;font-size:20px}
-.link{background:none;border:0;color:var(--soft);font:600 15px var(--body);text-decoration:underline;cursor:pointer;padding:12px;min-height:44px}
+.link{background:none;border:0;color:var(--soft);font:600 15px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:12px;min-height:44px}
 
 /* bulatan kecil T / D / ♥ yang dipakai di teks */
-b.t,b.d,b.b{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;color:#fff;font:700 11px/1 var(--body);vertical-align:-4px;margin:0 2px}
-b.t{background:var(--deep)} b.d{background:var(--accent)} b.b{background:var(--rose)}
+b.t,b.d,b.b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 11px/1 var(--display);vertical-align:-5px;margin:0 2px;background:var(--abyss);border:1.5px solid currentColor}
+b.t{color:var(--cyan);box-shadow:0 0 8px rgba(62,230,224,.45)}
+b.d{color:var(--magenta);box-shadow:0 0 8px rgba(255,79,163,.45)}
+b.b{color:var(--gold);box-shadow:0 0 8px rgba(255,200,87,.45)}
 
 /* ---- toast ---- */
-.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;width:max-content;max-width:min(92vw,420px);background:var(--ink);color:var(--paper);font-weight:700;font-size:16px;text-align:center;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(46,34,29,.3);transform:translate(-50%,160%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),visibility 0s .35s}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;width:max-content;max-width:min(92vw,420px);background:rgba(29,24,80,.92);color:var(--ink);border:1px solid var(--edge);font-weight:700;font-size:16px;text-align:center;padding:12px 20px;border-radius:16px;box-shadow:0 14px 40px rgba(5,3,20,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform:translate(-50%,160%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),visibility 0s .35s}
 .toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),visibility 0s}

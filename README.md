@@ -132,6 +132,8 @@ Link: **https://dvraaxx.github.io/date-bogor-diba/ular-tangga/**
 
 Mode online pakai server MQTT publik yang gratis (`broker.emqx.io`, cadangannya `broker.hivemq.com`), jadi nggak perlu daftar apa-apa. Yang dikirim cuma posisi pion, giliran, sama nomor kartu. Jawaban truth/dare tetap diomongin langsung di telpon. Library-nya [MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT) ada di `ular-tangga/vendor/`, dan baru dimuat kalau pilih mode online.
 
+Tampilannya tema neon malam: pemain 1 warna cyan, pemain 2 magenta, kotak berdua & finish emas. Tangga digambar kayak berkas cahaya, ular kayak tabung neon. Fontnya [Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch) buat judul & angka, [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) buat teks (dua-duanya SIL OFL, ada di `assets/fonts/`). Warna-warnanya ada di bagian atas [`ular-tangga/css/01-base.css`](ular-tangga/css/01-base.css).
+
 Mau ganti pertanyaan, posisi ular/tangga, atau hadiah buat yang menang? Semuanya ada di [`ular-tangga/js/config.js`](ular-tangga/js/config.js). Kotak yang ketiban gambar ular/tangga otomatis dikosongin biar papannya nggak ramai.
 
 ```
@@ -178,7 +180,7 @@ AI kameranya pakai [MediaPipe Tasks Vision](https://ai.google.dev/edge/mediapipe
 ```
 photobooth/
 ├─ index.html        layar awal, panggung, panel atur, hasil foto
-├─ style.css         pakai gaya dasar ular tangga + css/booth.css
+├─ style.css         css/base.css (gaya dasar warna natural) + css/booth.css
 ├─ og.jpg            gambar preview pas link dikirim
 ├─ vendor/           MediaPipe (wasm + model)
 └─ js/

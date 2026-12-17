@@ -71,8 +71,8 @@ export const typeOf = (() => {
 })();
 
 const BADGE = {
-  T: '<span class="badge bt"><b>T</b><i>TRUTH</i></span>',
-  D: '<span class="badge bd"><b>D</b><i>DARE</i></span>',
+  T: '<span class="badge bt"><b>T</b><i>Truth</i></span>',
+  D: '<span class="badge bd"><b>D</b><i>Dare</i></span>',
   B: '<span class="badge bb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>',
 };
 
@@ -85,8 +85,8 @@ function cellsHTML() {
     const t = typeOf[n];
     const shade = (row * 2 + col) % 4;
     let inner = `<span class="num">${n}</span>`;
-    if (t === 'start') inner += '<span class="label">MULAI</span>';
-    else if (t === 'finish') inner += '<span class="label fin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16l1-10-5 4-4-7-4 7-5-4z"/></svg>FINISH</span>';
+    if (t === 'start') inner += '<span class="label">Mulai</span>';
+    else if (t === 'finish') inner += '<span class="label fin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16l1-10-5 4-4-7-4 7-5-4z"/></svg>Finish</span>';
     else if (BADGE[t]) inner += BADGE[t];
     if (n === anniversaryTile) inner += '<span class="anniv">29·08</span>';
     html += `<div class="cell s${shade}${t === 'start' || t === 'finish' ? ' ' + t : ''}" style="grid-area:${row + 1}/${col + 1}" data-n="${n}" aria-label="Kotak ${n}, ${TYPE_LABEL[t]}">${inner}</div>`;
@@ -110,42 +110,55 @@ function ladderSVG(from, to) {
     rungs += `M${(cx - px).toFixed(2)} ${(cy - py).toFixed(2)}L${(cx + px).toFixed(2)} ${(cy + py).toFixed(2)}`;
   }
   const rail = (k) => `M${(s.x + px * k).toFixed(2)} ${(s.y + py * k).toFixed(2)}L${(e.x + px * k).toFixed(2)} ${(e.y + py * k).toFixed(2)}`;
+  // tangga = dua berkas cahaya cyan; garis gelap di bawahnya biar kebaca di atas kotak mana pun
   return `<g class="ladder">
-    <path class="l-shadow" d="${rail(1)}${rail(-1)}${rungs}" transform="translate(.5 .7)"/>
-    <path class="l-rung" d="${rungs}"/>
-    <path class="l-rail" d="${rail(1)}${rail(-1)}"/>
+    <path class="l-base" d="${rail(1)}${rail(-1)}${rungs}"/>
+    <g filter="url(#glow)">
+      <path class="l-rung" d="${rungs}"/>
+      <path class="l-rail" d="${rail(1)}${rail(-1)}"/>
+    </g>
   </g>`;
 }
 
+/* ular = tabung neon bergradasi dari kepala ke ekor */
 const SNAKE_COLORS = [
-  ['#5E7A5F', '#3F5541', '#B7CBB0'],
-  ['#B5655B', '#83443C', '#EBC2B8'],
-  ['#C49A45', '#8E6B27', '#F0D79C'],
+  ['#FF4FA3', '#8B6CFF'],
+  ['#FF8A5B', '#FF4FA3'],
+  ['#B26CFF', '#4F86FF'],
 ];
 
 function snakeSVG(head, tail, i) {
   const { a, c1, c2, b } = snakeCurve(head, tail, i);
   const d = `M${a.x} ${a.y}C${c1.x.toFixed(2)} ${c1.y.toFixed(2)} ${c2.x.toFixed(2)} ${c2.y.toFixed(2)} ${b.x} ${b.y}`;
-  const [body, dark, spot] = SNAKE_COLORS[i % SNAKE_COLORS.length];
+  const [from, to] = SNAKE_COLORS[i % SNAKE_COLORS.length];
+  const id = `sg${i}`;
   // arah kepala: dari titik kontrol pertama ke kepala
   const ang = Math.atan2(a.y - c1.y, a.x - c1.x) * 180 / Math.PI;
   return `<g class="snake">
-    <path d="${d}" stroke="rgba(62,48,42,.18)" stroke-width="3.6" transform="translate(.5 .8)"/>
-    <path d="${d}" stroke="${dark}" stroke-width="3.6"/>
-    <path d="${d}" stroke="${body}" stroke-width="2.6"/>
-    <path d="${d}" stroke="${spot}" stroke-width="1.1" stroke-dasharray="1.4 2.6"/>
+    <defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}">
+      <stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}" stop-opacity=".9"/>
+    </linearGradient></defs>
+    <path d="${d}" stroke="#0B0922" stroke-width="4"/>
+    <path d="${d}" stroke="url(#${id})" stroke-width="2.6" filter="url(#glow)"/>
+    <path d="${d}" stroke="#fff" stroke-opacity=".5" stroke-width=".45" stroke-dasharray="1.6 2.4"/>
     <g transform="translate(${a.x} ${a.y}) rotate(${ang.toFixed(1)})">
-      <path d="M3.4 0l1.6-.7M3.4 0l1.6.7M2.4 0h1" stroke="#C0392B" stroke-width=".45"/>
-      <ellipse rx="3" ry="2.3" fill="${body}" stroke="${dark}" stroke-width=".6"/>
-      <circle cx=".9" cy="-1" r=".75" fill="#fff"/><circle cx="1.1" cy="-1" r=".38" fill="#2B211D"/>
-      <circle cx=".9" cy="1" r=".75" fill="#fff"/><circle cx="1.1" cy="1" r=".38" fill="#2B211D"/>
+      <path d="M3.3 0l1.5-.7M3.3 0l1.5.7M2.4 0h1" stroke="#FFC857" stroke-width=".42"/>
+      <path d="M-2.6 0C-2.6-2 -1-2.5 .6-2.3C2.3-2 3.1-1 3.1 0C3.1 1 2.3 2 .6 2.3C-1 2.5-2.6 2-2.6 0z" fill="${from}" stroke="#0B0922" stroke-width=".5" filter="url(#glow)"/>
+      <circle cx="1.2" cy="-1.1" r=".5" fill="#fff"/><circle cx="1.2" cy="1.1" r=".5" fill="#fff"/>
     </g>
   </g>`;
 }
 
+const DEFS = `<defs>
+  <filter id="glow" filterUnits="userSpaceOnUse" x="-5" y="-5" width="110" height="110">
+    <feGaussianBlur stdDeviation=".75" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>`;
+
 export function renderBoard() {
   $('#grid').innerHTML = cellsHTML();
-  let svg = '';
+  let svg = DEFS;
   for (const [a, b] of Object.entries(ladders)) svg += ladderSVG(+a, b);
   Object.entries(snakes).forEach(([h, t], i) => { svg += snakeSVG(+h, t, i); });
   $('#paths').innerHTML = svg;

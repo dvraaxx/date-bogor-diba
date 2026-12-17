@@ -1,7 +1,7 @@
 /* Konfeti kecil pas ada yang menang */
 import { reduceMotion } from './util.js';
 
-const COLORS = ['#B5655B', '#5E7A5F', '#C49A45', '#D9A59A', '#8C4A42', '#F5EFE6'];
+const COLORS = ['#3EE6E0', '#FF4FA3', '#FFC857', '#8B6CFF', '#EEF0FF', '#9AF6F2'];
 let raf = 0;
 
 export function confetti(canvas) {

@@ -1,40 +1,47 @@
 /* ---- kartu truth / dare, menang, menu ---- */
 dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none;overflow:visible}
-dialog::backdrop{background:rgba(46,34,29,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog::backdrop{background:rgba(8,6,30,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 
-.card-dlg{--c:var(--accent);--c-dark:var(--accent-deep)}
-.card-dlg[data-type="T"]{--c:var(--deep);--c-dark:var(--deep-dark)}
-.card-dlg[data-type="B"]{--c:var(--rose);--c-dark:var(--rose-dark)}
-.card{width:min(92vw,420px);max-height:calc(100svh - 32px);overflow:auto;background:var(--paper);border-radius:26px;box-shadow:0 10px 0 rgba(46,34,29,.15),0 30px 60px rgba(46,34,29,.35)}
-.card-head{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:20px 20px 18px;background:var(--c);color:#fff}
-.card-head::after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;border:16px solid rgba(255,255,255,.12)}
-.tile-no{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 22px/1 var(--body);background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.65)}
-.card-who{margin:0;font-weight:700;font-size:14px;opacity:.92}
-.card-head h2{margin:2px 0 0;font:700 30px/1.05 var(--serif);letter-spacing:.03em;text-transform:uppercase}
+.card-dlg{--c:var(--magenta);--c-glow:rgba(255,79,163,.5)}
+.card-dlg[data-type="T"]{--c:var(--cyan);--c-glow:rgba(62,230,224,.5)}
+.card-dlg[data-type="B"]{--c:var(--gold);--c-glow:rgba(255,200,87,.5)}
+.card{width:min(92vw,420px);max-height:calc(100svh - 32px);overflow:auto;background:linear-gradient(180deg,#221C5C,#17133F);border:1px solid var(--edge);border-radius:24px;box-shadow:0 0 0 1px var(--c) inset,0 0 50px -10px var(--c-glow),0 30px 70px rgba(3,2,16,.7)}
+/* kepala kartu: blok warna neon, tulisannya gelap biar kebaca */
+.card-head{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:20px 20px 18px;background:var(--c);color:var(--on)}
+.card-head::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(255,255,255,.12) 14px 15px);pointer-events:none}
+.tile-no{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font:700 23px/1 var(--display);background:rgba(18,14,48,.14);border:2px solid rgba(18,14,48,.55)}
+.card-who{margin:0;font-weight:700;font-size:14px;opacity:.8}
+.card-head h2{margin:2px 0 0;font:700 32px/1.05 var(--display);letter-spacing:.02em}
 .card-text{margin:0;padding:22px 22px 10px;min-height:118px;font:600 21px/1.45 var(--body);color:var(--ink);text-wrap:pretty}
 .card-actions{padding:12px 20px 22px;display:flex;flex-direction:column;gap:12px}
 .card-buttons{display:flex;flex-direction:column;gap:12px}
 .card-actions .row{display:flex;gap:10px}
 .card-wait-box{display:flex;flex-direction:column;align-items:center;gap:2px}
-.card-wait{width:100%;margin:0;padding:14px;border-radius:16px;background:var(--tint);color:var(--soft);font-weight:700;text-align:center;animation:breathe 1.8s ease-in-out infinite}
+.card-wait{width:100%;margin:0;padding:14px;border-radius:14px;background:var(--glass);border:1px solid var(--edge);color:var(--soft);font-weight:700;text-align:center;animation:breathe 1.8s ease-in-out infinite}
 .card-actions .row .btn{flex:1;font-size:16px;min-height:50px;padding:12px 10px}
 .card-actions small{font-weight:600;opacity:.75;font-size:13px}
-.card-dlg .primary{background:var(--c);box-shadow:0 6px 0 var(--c-dark)}
+.card-dlg .primary{background:var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 8px 26px -8px var(--c-glow)}
 
 /* menang */
 .fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+#win .card{box-shadow:0 0 0 1px var(--gold) inset,0 0 60px -8px rgba(255,200,87,.45),0 30px 70px rgba(3,2,16,.7)}
 .win-card{position:relative;text-align:center;padding:34px 22px 14px;overflow:visible}
-.crown svg{position:absolute;left:50%;top:-34px;width:64px;transform:translateX(-50%) rotate(-8deg);fill:var(--gold);filter:drop-shadow(0 4px 0 rgba(46,34,29,.2))}
-.win-cat{width:124px;height:124px;border-radius:50%;object-fit:cover;border:5px solid var(--gold);box-shadow:0 6px 0 var(--shadow)}
-.win-card h2{margin:12px 0 4px;font:700 44px/1.05 var(--script);color:var(--head)}
+.crown svg{position:absolute;left:50%;top:-34px;width:64px;transform:translateX(-50%) rotate(-8deg);fill:var(--gold);filter:drop-shadow(0 0 12px rgba(255,200,87,.8))}
+.win-cat{width:124px;height:124px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(255,200,87,.12),0 0 34px rgba(255,200,87,.55)}
+.win-card h2{margin:14px 0 6px;font:700 38px/1.05 var(--display);color:var(--gold);text-shadow:0 0 22px rgba(255,200,87,.55)}
 .win-prize{margin:0 0 6px;font-weight:700;font-size:18px;text-wrap:pretty}
-.win-stats{margin:0 0 16px;color:var(--soft);font-size:14px}
+.win-stats{margin:0 0 16px;color:var(--soft);font:500 14px/1.4 var(--display);letter-spacing:.02em}
+#win .primary{background:var(--gold);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 8px 26px -8px rgba(255,200,87,.7)}
 
 /* menu bawah */
 dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:min(100%,480px)}
-.sheet-body{background:var(--paper);border-radius:26px 26px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-shadow:0 -10px 40px rgba(46,34,29,.25);max-height:88svh;overflow:auto}
-.sheet-body h2{margin:0 0 4px;font:700 34px/1.1 var(--script);color:var(--head);text-align:center}
-.sheet-item{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:14px 16px;border:0;border-radius:16px;background:var(--bg);font:700 17px/1.2 var(--body);color:var(--ink);text-align:left;cursor:pointer;transition:background .2s,color .2s}
-.sheet-item.confirm{background:var(--accent);color:#fff}
+.sheet-body{background:linear-gradient(180deg,#221C5C,#17133F);border:1px solid var(--edge);border-bottom:0;border-radius:24px 24px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-shadow:0 -14px 50px rgba(3,2,16,.6),0 -1px 0 rgba(139,108,255,.6);max-height:88svh;overflow:auto}
+.sheet-body::before{content:"";align-self:center;width:44px;height:4px;border-radius:4px;background:var(--edge);margin:-6px 0 4px}
+.sheet-body h2{margin:0 0 6px;font:700 28px/1.1 var(--display);color:var(--ink);text-align:center}
+.sheet-item{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:14px 16px;border:1px solid transparent;border-radius:14px;background:var(--glass);font:700 17px/1.2 var(--body);color:var(--ink);text-align:left;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.sheet-item .ic{color:var(--cyan)}
+.sheet-item.confirm{background:var(--magenta);color:var(--on)}
 .sheet-item.close{background:transparent;color:var(--soft);justify-content:center}
-#mRestart::before{content:"";width:22px;height:22px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E") center/contain no-repeat}
+.sheet-item.close .ic{color:var(--soft)}
+#mRestart::before{content:"";width:22px;height:22px;flex:none;background:var(--cyan);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E") center/contain no-repeat}
+#mRestart.confirm::before{background:var(--on)}
